@@ -26,7 +26,14 @@
     const time=elapsed(state), ids=state.insightPolicies || [];
     state.readyPolicies ||= [];
     ids.forEach(id=>{if(time>=duration(id)&&!fails(state,id)&&!state.readyPolicies.includes(id))state.readyPolicies.push(id)});
-    if(time>=Math.max(6000,...ids.map(duration))){state.elapsed=time;state.stage=4;state.playing=false}
+    if(time>=Math.max(6000,...ids.map(duration))){state.doneAt=state.tick+Math.max(0,Math.max(6000,...ids.map(duration))-(state.elapsed||0));state.elapsed=time;state.stage=4;state.playing=false}
+  }
+  // After every insight is generated the coverage map updates for a short, separate phase (simulated).
+  const coverageMs=4000;
+  function coverage(state) {
+    if(!state||state.stage!==4||!state.doneAt||!state.insightPolicies?.length||!state.insightPolicies.every(id=>state.readyPolicies?.includes(id)))return null;
+    const progress=Math.round((Date.now()-state.doneAt)/coverageMs*100);
+    return progress>=100?null:{progress:Math.max(0,progress)};
   }
   function database() {
     return new Promise((resolve,reject)=>{
@@ -86,5 +93,5 @@
     clearDraftFiles(id).catch(()=>{});
     return state;
   }
-  window.OvieUploadFlow={duration,elapsed,item,sync,migrate,storeFiles,readFile,readDraft,saveDraft,validateFiles,createDraft,confirmDraft};
+  window.OvieUploadFlow={coverage,duration,elapsed,item,sync,migrate,storeFiles,readFile,readDraft,saveDraft,validateFiles,createDraft,confirmDraft};
 })();

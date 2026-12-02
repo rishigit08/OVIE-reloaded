@@ -33,7 +33,7 @@
   const main=document.querySelector('#main'),header=document.querySelector('#header'),nav=document.querySelector('#nav');
   let previous='files',restoreIndicator=false;
   const requestedReturn=new URLSearchParams(location.search).get('return');
-  const returnPage=['ovie_homepage.html','MyFiles.html','Files_upd.html','Insights.html'].includes(requestedReturn)?requestedReturn:'ovie_homepage.html';
+  const returnPage=['ovie_homepage.html','MyFiles.html','Files_upd.html','index.html','Insights.html'].includes(requestedReturn)?requestedReturn:'ovie_homepage.html';
   const terminal=()=>state.stage===4;
   const failure=()=>['failed','regenerationFailed','uploadFailed'].includes(state.scenario);
   const noInsights=()=>state.scenario==='unmatched'||state.scenario==='duplicate';
@@ -95,7 +95,7 @@
   document.addEventListener('click',event=>{const button=event.target.closest('[data-preview-name]');if(button)previewDocument(button)});
   function updateProcessing(){
     const before=document.querySelector('[data-processing-policy]')?.dataset.phaseSignature;
-    const signature=JSON.stringify([state.stage,...[...state.insightPolicies,'local'].map(id=>flow.item(state,id).label)]);
+    const signature=JSON.stringify([state.stage,!!flow.coverage(state),...[...state.insightPolicies,'local'].map(id=>flow.item(state,id).label)]);
     if(before!==signature){
       const active=document.activeElement,folder=active?.closest('[data-policy-folder]')?.dataset.policyFolder;
       const preview=active?.dataset.previewName;
@@ -105,6 +105,8 @@
       document.querySelector('[data-processing-policy]')?.setAttribute('data-phase-signature',signature);
       document.querySelector('#announcer').textContent=state.stage===4?'Processing complete.':flow.elapsed(state)<6000?'Extracting and Reading Data.':'Generating Insights. Document previews are available.';
     }
+    const coverageBar=main.querySelector('.coverage-progress'),coverageNow=flow.coverage(state);
+    if(coverageBar&&coverageNow){coverageBar.setAttribute('aria-valuenow',coverageNow.progress);coverageBar.querySelector('span').style.transform=`scaleX(${coverageNow.progress/100})`}
     main.querySelectorAll('[data-processing-policy]').forEach(card=>{
       const process=flow.item(state,card.dataset.processingPolicy),bar=card.querySelector('.policy-progress');
       if(bar){bar.setAttribute('aria-valuenow',process.progress);bar.querySelector('span').style.transform=`scaleX(${process.progress/100})`}
@@ -128,12 +130,17 @@
   }
   function progress(){
     if(terminal()&&!successfulCompletion())return '';
-    const description='Reading your policy documents and generating insights.';
+    const description=(!terminal()||flow.coverage(state))?'Your documents are being processed. You can close the screen and check back later':'Reading your policy documents and generating insights.';
     return `<section class="current-progress" aria-label="Upload progress"><p class="muted">${description}</p></section>`;
+  }
+  // Separate step after insights: updating the coverage map, with its own progress bar.
+  function coverageUpdate(){
+    const c=flow.coverage(state);
+    return c?`<section class="card upload-file-card coverage-update" data-coverage aria-label="Coverage map update"><div class="upload-policy-footer"><span class="caption insight-processing-text">Updating coverage map${dots()}</span><div class="policy-progress coverage-progress" role="progressbar" aria-label="Coverage map progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.progress}"><span style="transform:scaleX(${c.progress/100})"></span></div></div></section>`:'';
   }
   function detail(){
     header.innerHTML=headerHtml(title(),'files',true);
-    main.innerHTML=`${terminal()&&!successfulCompletion()?`<section class="hero"><p>${summary()}</p></section>`:''}${progress()}${outcomes()}${terminal()&&state.scenario==='uploadFailed'?'<button class="button" data-go="upload">Upload again</button>':''}`;
+    main.innerHTML=`${terminal()&&!successfulCompletion()?`<section class="hero"><p>${summary()}</p></section>`:''}${progress()}${coverageUpdate()}${outcomes()}${terminal()&&state.scenario==='uploadFailed'?'<button class="button" data-go="upload">Upload again</button>':''}`;
   }
   let reviewFooterObserver;
   function review(){
@@ -196,7 +203,7 @@
   document.querySelector('#advance').onclick=advance;
   document.querySelector('#play').onclick=()=>{state.elapsed=flow.elapsed(state);state.playing=!state.playing;state.tick=Date.now();save();render()};
   document.querySelector('#reset').onclick=()=>{state=sample();save();go('files');render()};
-  setInterval(()=>{if(!state.playing)return;flow.sync(state);save();if(location.hash==='#detail')updateProcessing();window.dispatchEvent(new Event('ovie-upload-preview-changed'))},250);
+  setInterval(()=>{if(!state.playing){if(location.hash==='#detail')updateProcessing();return}flow.sync(state);save();if(location.hash==='#detail')updateProcessing();window.dispatchEvent(new Event('ovie-upload-preview-changed'))},250);
   window.addEventListener('storage',event=>{if(event.key!==KEY)return;try{const latest=JSON.parse(event.newValue);if(latest){state=latest;flow.migrate(state);flow.sync(state);render()}}catch{}});
   state.insightPolicies=insightPolicies();
   const requestedPreview=new URLSearchParams(location.search).get('preview');
