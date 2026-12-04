@@ -166,6 +166,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .topbar .q-help .ic{width:22px;height:22px}
 .topbar .q-help:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
 @media (hover:hover) and (pointer:fine){.topbar .q-help:hover{background:var(--primary-soft)}}
+/* Amber warning colour (DESIGN warning #8A5A06 on #FFF5DF): the help button in the top bar; flagged assets carry the same question-mark icon as a badge. */
+.topbar .q-help{background:var(--warn-bg);color:#8A5A06}
+@media (hover:hover) and (pointer:fine){.topbar .q-help:hover{background:#FCEBC4}}
+.tile .flagb{top:-5px;right:-5px;width:auto;height:auto;padding:0;border:0;background:transparent;border-radius:0}
+.tile .flagb .ic{width:18px;height:18px;color:#8A5A06}
+.tile.flag{background:var(--warn-bg);color:#8A5A06}
 .sheet.chat{display:flex;flex-direction:column;height:86%;overflow:hidden;padding:8px 0 0;background:var(--canvas)}
 .sheet.chat .sh{flex:none;margin:0;padding:0 16px;border-bottom:1px solid var(--line)}
 .cbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
@@ -2364,7 +2370,7 @@ const askOvieFab = { focus: (options) => document.querySelector('.ask-fab')?.foc
         if(!items.length) return;
         h+='<h2 class="cap">'+g[1]+'</h2>';
         items.forEach(function(a){
-          h+='<div class="asset"><button type="button" class="main" data-open="'+a.id+'"><span class="tile'+(flagged(a.id)?' flag':'')+'">'+ic(a.icon)+(flagged(a.id)?'<span class="flagb">'+ic('i-alert')+'<span class="vh">Needs confirmation</span></span>':'')+'</span><span class="meta"><b>'+a.d+'</b><span class="s">'+sub(a)+'</span></span><span class="go">'+ic('i-right')+'</span></button></div>';
+          h+='<div class="asset"><button type="button" class="main" data-open="'+a.id+'"><span class="tile'+(flagged(a.id)?' flag':'')+'">'+ic(a.icon)+(flagged(a.id)?'<span class="flagb">'+ic('i-help')+'<span class="vh">Needs confirmation</span></span>':'')+'</span><span class="meta"><b>'+a.d+'</b><span class="s">'+sub(a)+'</span></span><span class="go">'+ic('i-right')+'</span></button></div>';
         });
       });
     } else {
