@@ -992,6 +992,19 @@
 
     .ask-fab .ovie-assistant-mark { width: 28px; height: 28px; }
 
+    /* The chat mark is the button: gradient disc with a white ring */
+    .ask-fab:has(.ask-fab-mark) {
+      box-sizing: border-box;
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: 0 4px 8px rgba(17, 17, 17, .10);
+    }
+    .ask-fab:has(.ask-fab-mark)::before { background: rgba(255, 255, 255, .10); }
+    .ask-fab .ask-fab-mark { width: 100%; height: 100%; }
+
     @media (hover: hover) and (pointer: fine) {
       .ask-fab:hover::before { opacity: 1; }
     }
@@ -1913,6 +1926,50 @@
     .inbox-copy:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(107, 64, 98, .24); }
     @media (hover: hover) and (pointer: fine) { .inbox-copy:hover { background: var(--primary-soft); } }
     @media (prefers-reduced-motion: reduce) { .inbox-copy:active { transform: none; } }
+    /* Mosey onboarding tips (first-run). Rare tier: opacity + scale(.95) from the arrow, 200ms; reduced motion is opacity only. */
+    .tips-layer { position: fixed; inset: 0; z-index: var(--z-dialog); opacity: 0; transition: opacity var(--motion-duration-standard) var(--motion-ease-out); }
+    .tips-layer.is-open { opacity: 1; }
+    .tips-layer[hidden] { display: none; }
+    .tips-ring { position: fixed; border-radius: 999px; box-shadow: 0 0 0 100vmax rgba(17, 24, 23, .58); pointer-events: none; }
+    .tips-pop {
+      position: fixed;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(17, 17, 17, .12);
+      opacity: 0;
+      transform: scale(.95);
+      transition: opacity var(--motion-duration-standard) var(--motion-ease-out), transform var(--motion-duration-standard) var(--motion-ease-out);
+    }
+    .tips-layer.is-open .tips-pop.is-in { opacity: 1; transform: scale(1); }
+    .tips-top { position: absolute; bottom: calc(100% + 8px); left: 0; display: flex; align-items: center; gap: 8px; }
+    .tips-badge { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 8px rgba(84, 50, 77, .28); }
+    .tips-logo { width: 100%; height: 100%; }
+    .tips-kicker { margin: 0; color: var(--primary); font-size: 12px; line-height: 16px; font-weight: 600; }
+    .tips-title { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+    .tips-body { margin: 4px 0 0; color: var(--muted); }
+    .tips-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tips-titlerow .tips-skip { width: 44px; padding: 0; display: grid; place-items: center; margin: -10px -15px -10px 0; }
+    .tips-actions { margin-top: 12px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+    .tips-actions .tips-back { justify-self: start; margin-left: -12px; }
+    .tips-actions .tips-next { justify-self: end; padding: 0 16px; }
+    .tips-back[hidden] { display: block; visibility: hidden; }
+    .tips-count { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 600; }
+    .tips-skip, .tips-back, .tips-next { min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius); font-weight: 600; cursor: pointer; transition: transform var(--motion-duration-press) var(--motion-ease-out), background-color 160ms ease; }
+    .tips-skip, .tips-back { background: transparent; color: var(--muted); }
+    .tips-next { background: var(--primary); color: #fff; }
+    .tips-skip:active, .tips-back:active, .tips-next:active { transform: scale(.97); }
+    .tips-next:active { background: var(--primary-dark); }
+    .tips-skip:focus-visible, .tips-back:focus-visible, .tips-next:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(107, 64, 98, .24); }
+    @media (hover: hover) and (pointer: fine) {
+      .tips-next:hover { background: var(--primary-dark); }
+      .tips-skip:hover, .tips-back:hover { background: var(--bg-subtle); color: var(--primary); }
+    }
+    .tips-arrow { position: absolute; left: var(--arrow-x, 50%); bottom: -6px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); border-radius: 2px; background: var(--surface); }
+    @media (prefers-reduced-motion: reduce) {
+      .tips-layer, .tips-pop { transition-duration: 125ms; }
+      .tips-pop { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -1935,7 +1992,6 @@
           </div>
         </div>
         <div class="header-actions">
-          <button class="icon-button" id="searchOvie" type="button" aria-label="Search policies and documents"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
           <button class="icon-button" id="notificationsButton" type="button" aria-label="Notifications">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
             <span class="notification-dot" aria-hidden="true"></span>
@@ -1980,7 +2036,7 @@
     </nav>
     <div class="fab-stack">
     <button class="ask-fab" id="askOvieFab" type="button" aria-label="Ask Mosey" aria-haspopup="dialog" aria-controls="askOvieSheet">
-      <svg class="ovie-assistant-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8a5 5 0 0 1 5 5v5.5a4.5 4.5 0 0 1-4.5 4.5H15l-3 2.5V19H7.5A4.5 4.5 0 0 1 3 14.5V9a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.55" y="9.25" width="2.5" height="4.7" rx="1.25" fill="currentColor"/><rect x="13.95" y="9.25" width="2.5" height="4.7" rx="1.25" fill="currentColor"/></svg>
+      <svg class="ovie-assistant-mark ask-fab-mark" aria-hidden="true" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="54" height="54" rx="27" fill="url(#paint0_linear_askfab)"/><path d="M10 27C10 24.7675 10.4397 22.5569 11.294 20.4944C12.1484 18.4318 13.4006 16.5578 14.9792 14.9792C16.5578 13.4006 18.4318 12.1484 20.4944 11.294C22.5569 10.4397 24.7675 10 27 10C29.2325 10 31.4431 10.4397 33.5056 11.294C35.5682 12.1484 37.4422 13.4006 39.0208 14.9792C40.5994 16.5578 41.8516 18.4318 42.706 20.4944C43.5603 22.5569 44 24.7675 44 27C44 29.2325 43.5603 31.4431 42.706 33.5056C41.8516 35.5682 40.5994 37.4422 39.0208 39.0208C37.4422 40.5994 35.5682 41.8516 33.5056 42.706C31.4431 43.5603 29.2325 44 27 44C24.7675 44 22.5569 43.5603 20.4944 42.706C18.4318 41.8516 16.5578 40.5994 14.9792 39.0208C13.4006 37.4422 12.1484 35.5682 11.294 33.5056C10.4397 31.4431 10 29.2325 10 27ZM21.1633 36.7148C23.5348 38.1396 26.3455 38.6477 29.0657 38.1435C31.7859 37.6392 34.2277 36.1574 35.931 33.9773C37.6342 31.7972 38.4811 29.0694 38.3122 26.308C38.1433 23.5466 36.9701 20.9424 35.0139 18.9861C33.0576 17.0299 30.4534 15.8567 27.692 15.6878C24.9306 15.5189 22.2028 16.3658 20.0227 18.069C17.8426 19.7723 16.3608 22.2141 15.8565 24.9343C15.3523 27.6545 15.8604 30.4652 17.2852 32.8367L16.1023 37.8977L21.1633 36.7148Z" fill="white"/><defs><linearGradient id="paint0_linear_askfab" x1="51.3" y1="3.78" x2="2.16" y2="49.14" gradientUnits="userSpaceOnUse"><stop stop-color="#92237B"/><stop offset="1" stop-color="#6B4062"/></linearGradient></defs></svg>
     </button>
     </div>
   </div>
@@ -2252,6 +2308,25 @@
     </div>
   </dialog>
   <input class="file-picker-input" id="policyFilePicker" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple tabindex="-1" aria-hidden="true">
+
+  <div class="tips-layer" id="moseyTips" role="dialog" aria-labelledby="moseyTipTitle" aria-describedby="moseyTipBody" hidden>
+    <div class="tips-ring" aria-hidden="true"></div>
+    <div class="tips-pop is-in">
+      <div class="tips-top"><span class="tips-badge" aria-hidden="true"><svg class="tips-logo" aria-hidden="true" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="54" height="54" rx="27" fill="url(#paint0_linear_tipsfab)"/><path d="M10 27C10 24.7675 10.4397 22.5569 11.294 20.4944C12.1484 18.4318 13.4006 16.5578 14.9792 14.9792C16.5578 13.4006 18.4318 12.1484 20.4944 11.294C22.5569 10.4397 24.7675 10 27 10C29.2325 10 31.4431 10.4397 33.5056 11.294C35.5682 12.1484 37.4422 13.4006 39.0208 14.9792C40.5994 16.5578 41.8516 18.4318 42.706 20.4944C43.5603 22.5569 44 24.7675 44 27C44 29.2325 43.5603 31.4431 42.706 33.5056C41.8516 35.5682 40.5994 37.4422 39.0208 39.0208C37.4422 40.5994 35.5682 41.8516 33.5056 42.706C31.4431 43.5603 29.2325 44 27 44C24.7675 44 22.5569 43.5603 20.4944 42.706C18.4318 41.8516 16.5578 40.5994 14.9792 39.0208C13.4006 37.4422 12.1484 35.5682 11.294 33.5056C10.4397 31.4431 10 29.2325 10 27ZM21.1633 36.7148C23.5348 38.1396 26.3455 38.6477 29.0657 38.1435C31.7859 37.6392 34.2277 36.1574 35.931 33.9773C37.6342 31.7972 38.4811 29.0694 38.3122 26.308C38.1433 23.5466 36.9701 20.9424 35.0139 18.9861C33.0576 17.0299 30.4534 15.8567 27.692 15.6878C24.9306 15.5189 22.2028 16.3658 20.0227 18.069C17.8426 19.7723 16.3608 22.2141 15.8565 24.9343C15.3523 27.6545 15.8604 30.4652 17.2852 32.8367L16.1023 37.8977L21.1633 36.7148Z" fill="white"/><defs><linearGradient id="paint0_linear_tipsfab" x1="51.3" y1="3.78" x2="2.16" y2="49.14" gradientUnits="userSpaceOnUse"><stop stop-color="#92237B"/><stop offset="1" stop-color="#6B4062"/></linearGradient></defs></svg></span>
+      </div>
+      <div class="tips-titlerow">
+        <h2 class="tips-title" id="moseyTipTitle"></h2>
+        <button class="tips-skip" type="button" aria-label="Close tips"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <p class="tips-body" id="moseyTipBody"></p>
+      <div class="tips-actions">
+        <button class="tips-back" type="button">Back</button>
+        <span class="tips-count" aria-live="polite"></span>
+        <button class="tips-next" type="button">Next</button>
+      </div>
+      <span class="tips-arrow" aria-hidden="true"></span>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3255,7 +3330,6 @@
       document.querySelectorAll('.insight').forEach((button) => {
         button.addEventListener('click', () => { location.href = 'insights_upd.html?insight=' + encodeURIComponent(button.dataset.insightId); });
       });
-      document.querySelector('#searchOvie').addEventListener('click', () => showToast('Search policies and documents'));
 
       const uploadPolicy = document.querySelector('#uploadPolicy');
       const policyFilePicker = document.querySelector('#policyFilePicker');
@@ -3281,5 +3355,127 @@
 <script src="assets/ovie-upload-flow.js?v=20261201a"></script>
   <script src="assets/ovie-upload-options.js?v=20261201a"></script>
   <script src="assets/ovie-upload-indicator.js?v=20260911e"></script>
+  <script>
+    /* Mosey onboarding tips: first-run only (replay with ?tips=1). Rare tier, purpose: explanation + spatial anchoring. */
+    (() => {
+      const KEY = 'mosey-home-tips-seen';
+      const params = new URLSearchParams(location.search);
+      let seen = false;
+      try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      /* Prototype: show the tips on every load (the "seen" flag is still stored for a future first-run-only mode). */
+
+      const steps = [
+        { target: '#insightsNav', title: 'Coverage', body: 'See your coverage map across all your assets and covered people, plus what needs your attention.' },
+        { target: '#myFiles', title: 'Files', body: 'Find your policy summaries and every document you upload, all in one place.' },
+        { target: '#askOvieFab', title: 'Ask Mosey', body: 'Ask me anything about your policies. My answers come from your documents, with a link to the original.' },
+        { target: ['.empty-state-action', '.inbox-card'], radius: '12px', scroll: true, title: 'Add your policies', body: 'Upload a policy or forward it to your Mosey inbox. I will turn it into coverage insights.' }
+      ];
+
+      const layer = document.querySelector('#moseyTips');
+      const ring = layer.querySelector('.tips-ring');
+      const pop = layer.querySelector('.tips-pop');
+      const titleEl = layer.querySelector('#moseyTipTitle');
+      const bodyEl = layer.querySelector('#moseyTipBody');
+      const countEl = layer.querySelector('.tips-count');
+      const nextBtn = layer.querySelector('.tips-next');
+      const skipBtn = layer.querySelector('.tips-skip');
+      const backBtn = layer.querySelector('.tips-back');
+      const shell = document.querySelector('.app-shell');
+      let index = 0;
+      let returnFocus = null;
+
+      const place = () => {
+        const step = steps[index];
+        const els = [].concat(step.target).map((sel) => document.querySelector(sel));
+        const measure = () => {
+          const rects = els.map((el) => el.getBoundingClientRect());
+          const left = Math.min(...rects.map((r) => r.left));
+          const top = Math.min(...rects.map((r) => r.top));
+          const right = Math.max(...rects.map((r) => r.right));
+          const bottom = Math.max(...rects.map((r) => r.bottom));
+          return { left, top, right, bottom, width: right - left, height: bottom - top };
+        };
+        let t = measure();
+        /* Content targets sit behind the floating nav on short screens: scroll them clear of it. */
+        const navTop = document.querySelector('.bottom-nav').getBoundingClientRect().top;
+        if (step.scroll && t.bottom > navTop - 24) { window.scrollBy(0, t.bottom - (navTop - 24)); t = measure(); }
+        ring.style.borderRadius = step.radius || '999px';
+        const s = shell.getBoundingClientRect();
+        const pad = 4;
+        ring.style.left = (t.left - pad) + 'px';
+        ring.style.top = (t.top - pad) + 'px';
+        ring.style.width = (t.width + pad * 2) + 'px';
+        ring.style.height = (t.height + pad * 2) + 'px';
+        const w = Math.min(280, s.width - 32);
+        pop.style.width = w + 'px';
+        const center = t.left + t.width / 2;
+        const left = Math.max(s.left + 16, Math.min(center - w / 2, s.right - 16 - w));
+        pop.style.left = left + 'px';
+        pop.style.bottom = (window.innerHeight - t.top + pad + 12) + 'px';
+        const arrowX = Math.max(20, Math.min(center - left, w - 20));
+        pop.style.setProperty('--arrow-x', arrowX + 'px');
+        pop.style.transformOrigin = arrowX + 'px 100%';
+      };
+
+      const render = () => {
+        const step = steps[index];
+        titleEl.textContent = step.title;
+        bodyEl.textContent = step.body;
+        countEl.textContent = (index + 1) + '/' + steps.length;
+        nextBtn.textContent = index === steps.length - 1 ? 'Got it' : 'Next';
+        backBtn.hidden = index === 0;
+        place();
+      };
+
+      const show = () => {
+        returnFocus = document.activeElement;
+        layer.hidden = false;
+        render();
+        requestAnimationFrame(() => {
+          layer.classList.add('is-open');
+          nextBtn.focus({ preventScroll: true });
+        });
+      };
+
+      const finish = () => {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        layer.classList.remove('is-open');
+        window.setTimeout(() => { layer.hidden = true; }, 200);
+        if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+      };
+
+      const go = (delta) => {
+        index += delta;
+        /* Retarget instantly; the popover re-fades so the new anchor reads as a fresh tip. */
+        pop.classList.remove('is-in');
+        render();
+        void pop.offsetWidth;
+        pop.classList.add('is-in');
+        nextBtn.focus({ preventScroll: true });
+      };
+      const advance = () => {
+        if (index >= steps.length - 1) { finish(); return; }
+        go(1);
+      };
+
+      nextBtn.addEventListener('click', advance);
+      backBtn.addEventListener('click', () => { if (index > 0) go(-1); });
+      skipBtn.addEventListener('click', finish);
+      layer.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { event.preventDefault(); finish(); }
+        if (event.key === 'Tab') {
+          const focusables = [backBtn, skipBtn, nextBtn].filter((el) => !el.hidden);
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+      window.addEventListener('resize', () => { if (!layer.hidden) place(); });
+
+      /* Wait for layout/fonts so the nav items have their final geometry. */
+      window.addEventListener('load', () => window.setTimeout(show, 400));
+    })();
+  </script>
 </body>
 </html>
