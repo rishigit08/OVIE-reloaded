@@ -183,6 +183,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .sheet.chat .chat-heading h2{margin:0;font-size:18px;line-height:24px;font-weight:600;display:block}
 .sheet.chat .chat-qicon{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;color:var(--text3)}
 .sheet.chat .chat-qicon .ic{width:22px;height:22px}
+.sheet.chat .chat-qicon{margin-left:-12px;width:44px;height:44px;color:var(--primary)}
+.sheet.chat .chat-qicon .chat-mark{width:28px;height:28px;display:block}
 .sheet.chat .sh .icon-button.x{background:transparent;margin-right:-12px}
 .sheet.chat .cbody{background:var(--canvas)}
 .msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:20px;overflow-wrap:anywhere}
@@ -269,6 +271,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .qfoot .qother input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
 .qfoot .qother input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(107,64,98,.24)}
 .qfoot .qsend{width:100%;margin:0}
+/* Chevron stepper across the top (back left, 1/2 centered, forward right); a single full-width Confirm button. */
+.qtop{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;gap:0;margin:0 0 4px}
+.qtop .qn{text-align:center;padding:0;font-weight:600;color:var(--text2)}
+.qtop .qarrow:last-child{justify-self:end}
+.qfoot .qactions{display:grid;grid-template-columns:1fr}
+.qfoot .qactions .qsend{width:100%;margin:0}
 /* Radio sits to the left of the option text. */
 .qbox .qopt input{order:0}
 .qend{align-self:stretch;padding-top:4px}
@@ -279,6 +287,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .qend-btn:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
 .qend{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .qend-btn.text{border:0;background:transparent;color:var(--primary);padding:0 12px}
+.qbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
 @media (hover:hover) and (pointer:fine){.qend-btn.text:hover{background:var(--primary-soft)}}
 @media (hover:hover) and (pointer:fine){.qend-btn.primary:hover{background:var(--primary-dark)}.qend-btn.secondary:hover{background:var(--primary-soft)}}
 @media (prefers-reduced-motion:reduce){.qend-btn:active{transform:none}}
@@ -2292,7 +2301,6 @@ const askOvieFab = { focus: (options) => document.querySelector('.ask-fab')?.foc
   function qUndo(){
     var s=SNAPS.pop(); if(!s) return;
     qRestore(s); CHAT.length=s.chat; QCUR=null;
-    say('m','Undone. That question is open again.');
     renderList(); renderChat(true);
   }
   function qReset(){
@@ -2311,22 +2319,22 @@ const askOvieFab = { focus: (options) => document.querySelector('.ask-fab')?.foc
     var opts=[['yes','Yes, they’re the same','Merge their coverage under '+A[0].d],['no','No, they’re different','Keep them as separate assets'],['other','Other','Tell Mosey in your own words']];
     var step=function(dir,disabled,icon,label){ return '<button type="button" class="qarrow" data-qnav="'+dir+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'>'+ic(icon)+'</button>'; };
     var h='<form class="qbox" id="qbox" data-pair="'+i+'" novalidate><div class="qtop">'
-      +(ps.length>1?step(-1,pos<=0,'i-left','Previous question'):'')+'<p class="qn">'+(i+1)+' of '+MATCHES.length+'</p>'+(ps.length>1?step(1,pos>=ps.length-1,'i-right','Next question'):'')+'</div>'
+      +(ps.length>1?step(-1,pos<=0,'i-left','Previous question'):'<span></span>')+'<p class="qn" aria-label="Question '+(i+1)+' of '+MATCHES.length+'">'+(i+1)+'/'+MATCHES.length+'</p>'+(ps.length>1?step(1,pos>=ps.length-1,'i-right','Next question'):'<span></span>')+'</div>'
       +'<p class="qt" id="qt">Are '+A.map(function(a){return '<b>'+a.d+'</b>'}).join(' and ')+' the same asset?</p><p class="qs">Select one</p><div class="qcand">';
     A.forEach(function(a){ h+='<div><b>'+a.d+'</b><span>'+(MINFO[a.id]||polNames(a))+'</span></div>'; });
     h+='</div><div role="radiogroup" aria-labelledby="qt">';
     opts.forEach(function(o){ h+='<label class="qopt"><input type="radio" name="q'+i+'" value="'+o[0]+'"'+(d.v===o[0]?' checked':'')+'><span class="qo">'+o[1]+'<span>'+o[2]+'</span></span></label>'; });
     h+='</div><div class="qfoot"><div class="qother" id="qother"'+(d.v==='other'?'':' hidden')+'><label class="vh" for="qtxt">Your answer</label><input id="qtxt" type="text" autocomplete="off" placeholder="Type your answer" value="'+escH(d.t||'').replace(/"/g,'&quot;')+'"></div>'
-      +'<button type="submit" class="qsend" id="qsend"'+(qOk(d)?'':' disabled')+'>Send</button></div></form>';
+      +'<div class="qactions"><button type="submit" class="qsend" id="qsend"'+(qOk(d)?'':' disabled')+'>Confirm</button></div></div></form>';
     return h;
   }
   function renderChat(focusFirst){
     var ps=pend();
-    var h='<div class="grab"></div><div class="sh chat-head"><div class="chat-heading"><span class="chat-qicon" aria-hidden="true">'+ic('i-help')+'</span><h2>Ask Mosey</h2></div><button type="button" class="icon-button x" data-close aria-label="Close">'+ic('i-x')+'</button></div><div class="cbody" id="cbody">';
+    var h='<div class="grab"></div><div class="sh chat-head"><div class="chat-heading"><span class="chat-qicon" aria-hidden="true"><svg class="chat-mark" viewBox="8 8 38 38" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 27C10 24.7675 10.4397 22.5569 11.294 20.4944C12.1484 18.4318 13.4006 16.5578 14.9792 14.9792C16.5578 13.4006 18.4318 12.1484 20.4944 11.294C22.5569 10.4397 24.7675 10 27 10C29.2325 10 31.4431 10.4397 33.5056 11.294C35.5682 12.1484 37.4422 13.4006 39.0208 14.9792C40.5994 16.5578 41.8516 18.4318 42.706 20.4944C43.5603 22.5569 44 24.7675 44 27C44 29.2325 43.5603 31.4431 42.706 33.5056C41.8516 35.5682 40.5994 37.4422 39.0208 39.0208C37.4422 40.5994 35.5682 41.8516 33.5056 42.706C31.4431 43.5603 29.2325 44 27 44C24.7675 44 22.5569 43.5603 20.4944 42.706C18.4318 41.8516 16.5578 40.5994 14.9792 39.0208C13.4006 37.4422 12.1484 35.5682 11.294 33.5056C10.4397 31.4431 10 29.2325 10 27ZM21.1633 36.7148C23.5348 38.1396 26.3455 38.6477 29.0657 38.1435C31.7859 37.6392 34.2277 36.1574 35.931 33.9773C37.6342 31.7972 38.4811 29.0694 38.3122 26.308C38.1433 23.5466 36.9701 20.9424 35.0139 18.9861C33.0576 17.0299 30.4534 15.8567 27.692 15.6878C24.9306 15.5189 22.2028 16.3658 20.0227 18.069C17.8426 19.7723 16.3608 22.2141 15.8565 24.9343C15.3523 27.6545 15.8604 30.4652 17.2852 32.8367L16.1023 37.8977L21.1633 36.7148Z"/></svg></span><h2>Ask Mosey</h2></div><button type="button" class="icon-button x" data-close aria-label="Close">'+ic('i-x')+'</button></div><div class="cbody" id="cbody">';
     CHAT.forEach(function(c,ci){ h+='<div class="msg '+c.f+'">'+c.h+'</div>'; });
-    if(!ps.length&&SNAPS.length) h+='<div class="qend"><button type="button" class="qend-btn text" data-qreset>Undo changes</button><button type="button" class="qend-btn secondary" data-qconfirm>Confirm changes</button></div>';
+    var endBar=(!ps.length&&SNAPS.length)?'<div class="qbar"><button type="button" class="qend-btn text" data-qreset>Undo changes</button><button type="button" class="qend-btn secondary" data-qconfirm>Confirm changes</button></div>':'';
     if(ps.length){ if(QCUR===null||MATCHES[QCUR].state!=='pending') QCUR=MATCHES.indexOf(ps[0]); h+=qBox(MATCHES[QCUR]); }
-    h+='</div><span class="vh" id="cannounce" role="status"></span>';
+    h+='</div>'+endBar+'<span class="vh" id="cannounce" role="status"></span>';
     $('chat').innerHTML=h;
     var body=$('cbody'), qb=$('qbox');
     if(qb&&qb.offsetHeight+24>body.clientHeight) body.scrollTop=qb.offsetTop-12; else body.scrollTop=body.scrollHeight;
@@ -2349,13 +2357,14 @@ const askOvieFab = { focus: (options) => document.querySelector('.ask-fab')?.foc
     var qb=$('qbox'); if(!qb) return; var i=+qb.getAttribute('data-pair'), d=DRAFT[i], m=MATCHES[i]; if(!qOk(d)) return;
     SNAPS.push(qSnap());
     var A=m.ids.map(byId), n1='<b>'+A[0].d+'</b>', n2=A.slice(1).map(function(a){return '<b>'+a.d+'</b>'}).join(' and '), reply;
+    say('m','Are '+A.map(function(a){return '<b>'+a.d+'</b>'}).join(' and ')+' the same asset?');
     if(d.v==='yes'){ say('u','Yes, they’re the same'); combineAssets(m); reply='Done. I merged '+n2+' into '+n1+', so their coverages now appear together.'; }
     else if(d.v==='no'){ say('u','No, they’re different'); m.state='separate'; reply='Got it. I’ll keep '+n1+' separate from '+n2+'.'; }
     else { say('u',escH(d.t.trim())); m.state='separate'; reply='Thanks, I’ve noted that. I’ll keep '+n1+' and '+n2+' separate for now.'; }
     var left=pend().length;
-    say('m',reply+(left?' '+(left===1?'One more question:':left+' more questions:'):' That’s everything. Your coverage map is up to date.'));
+    var note=reply+(left?' '+(left===1?'One more question:':left+' more questions:'):' That’s everything. Your coverage map is up to date.'); /* announced to screen readers only; no Mosey reply bubble */
     renderList(); renderChat(true);
-    $('cannounce').textContent=CHAT[CHAT.length-1].h.replace(/<[^>]+>/g,'');
+    $('cannounce').textContent=note.replace(/<[^>]+>/g,'');
   }
 
   function renderList(){
