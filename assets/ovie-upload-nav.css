@@ -62,3 +62,51 @@ html.upload-options-open{overflow:hidden}
 .upload-options-sheet button:focus-visible,.upload-options-sheet summary:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24);border-radius:12px}
 @media(hover:hover) and (pointer:fine){.upload-option:hover{background:var(--canvas,#F6F6F6)}.upload-options-submit:not(:disabled):hover{background:var(--primary-dark,#54324D)}}
 @media(prefers-reduced-motion:reduce){.upload-options-sheet{transform:none;transition:opacity 125ms var(--motion-ease-out)}.upload-options-sheet::backdrop{transition-duration:125ms}.upload-options-sheet.instant,.upload-options-sheet.instant::backdrop{transition:none}}
+
+/* Email to My Mosey Inbox row: not a file source, so the row is static and only the copy button acts. */
+.upload-option-inbox{padding-right:0;cursor:default}
+.upload-option-inbox .upload-option-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:0}
+.upload-option-inbox .upload-option-copy small{display:block;overflow:hidden;color:var(--text-tertiary,#5F6368);font-size:12px;line-height:16px;font-weight:400;text-overflow:ellipsis;white-space:nowrap}
+.upload-option-copy-button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;display:grid;place-items:center;background:transparent}
+.upload-option-copy-button .upload-option-icon{background:var(--icon-default,#5F6368)}
+.upload-option-copy-button:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+@media(hover:hover) and (pointer:fine){.upload-option-inbox:hover{background:transparent}.upload-option-copy-button:hover{background:var(--primary-soft,#F5EDF3)}}
+
+/* Cloud sources: two side-by-side tiles under the option rows (replaces the old More disclosure). */
+.upload-option-inbox{border-bottom:1px solid var(--line,#ECEFED)}
+.upload-option-tiles{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload-option-tile{min-height:78px;padding:12px;border:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--canvas,#F6F6F6);color:var(--text-primary,#111);font-weight:600;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.upload-option-tile:active{transform:scale(.97)}
+.upload-option-tile img{width:28px;height:28px;object-fit:contain}
+.upload-option-tile:disabled{opacity:.6;cursor:default}
+@media(prefers-reduced-motion:reduce){.upload-option-tile:active{transform:none}}
+@media(hover:hover) and (pointer:fine){.upload-option-tile:hover{background:var(--line,#ECEFED)}}
+
+/* Inline SVG icons: replace the mask-based glyphs. */
+.upload-option-icon.has-svg{display:grid;place-items:center;mask:none;-webkit-mask:none;background:transparent;color:var(--icon-default,#5F6368)}
+.upload-option>.upload-option-icon.has-svg{width:40px;height:40px;background-color:var(--canvas,#F6F6F6)}
+.upload-option>.upload-option-icon.has-svg::after{content:none}
+.upload-option[data-current-upload]>.upload-option-icon.has-svg{background-color:transparent;color:var(--icon-brand,#6B4062)}
+.upload-options-close .upload-option-icon.has-svg,.upload-option-copy-button .upload-option-icon.has-svg{background:transparent;color:var(--icon-default,#5F6368)}
+.upload-options-close .upload-option-icon.has-svg svg{width:22px;height:22px}
+
+/* Inbox option: grey container like the Drive/OneDrive tiles, no leading icon. */
+.upload-option-inbox{margin-top:8px;min-height:64px;padding:10px 4px 10px 16px;border:0;border-bottom:0;border-radius:12px;background:var(--canvas,#F6F6F6)}
+@media(hover:hover) and (pointer:fine){.upload-option-inbox:hover{background:var(--canvas,#F6F6F6)}}
+.upload-option-inbox+.upload-option-tiles{margin-top:12px}
+
+/* No divider after Scan document; inbox container shows its mail icon again. */
+.upload-option[data-source="camera"]{border-bottom:0}
+.upload-option-inbox{padding-left:12px}
+.upload-option-inbox>.upload-option-icon.has-svg{background-color:transparent}
+
+/* Inbox container sits below the Drive/OneDrive tiles and shares their label type. */
+.upload-option-tiles+.upload-option-inbox{margin-top:12px}
+.upload-option-inbox .upload-option-copy>span{font:600 14px/20px Figtree,system-ui,sans-serif;color:var(--text-primary,#111)}
+
+/* Tile labels and the inbox title share one weight (the sheet's button reset otherwise overrides the tile weight). */
+.upload-options-sheet .upload-option-tile{font-weight:400}
+.upload-options-sheet .upload-option-inbox .upload-option-copy>span{font-weight:400}
+
+/* Inbox row uses the full-colour envelope artwork, like the Drive/OneDrive marks. */
+.upload-option-inbox>.upload-option-mail{flex:none;width:28px;height:28px;margin:0 6px;object-fit:contain}

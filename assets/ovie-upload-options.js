@@ -3,7 +3,17 @@
   'use strict';
   const scriptUrl = document.currentScript.src;
   const asset = path => new URL(path, scriptUrl).href;
-  const icon = name => `<span class="upload-option-icon" aria-hidden="true" style="--option-icon:url('${asset(name)}')"></span>`;
+  /* Icons are inline SVG (not CSS masks from files), so they still render when a page is opened straight from disk. */
+  const iconPaths = {
+    'lucide/x.svg': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'lucide/clock.svg': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    'lucide/folder.svg': '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    'upload-options/camera.svg': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+    'upload-options/mail.svg': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    'upload-options/copy.svg': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
+  };
+  const icon = name => `<span class="upload-option-icon has-svg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPaths[name.split('?')[0]] || ''}</svg></span>`;
+  const inboxAddress = 'ov20261112@inbox.ovie.ai';
   let sheet, opener, selected = [], closeTimer, selectionRequest = 0;
   function destination(route, batchId) {
     const target = new URL('../ovie_upload.html', scriptUrl);
@@ -53,12 +63,12 @@
       <div class="upload-options-body">
         <button class="upload-option" type="button" data-current-upload hidden>${icon('lucide/clock.svg?v=20260911a')}<span>View current upload status</span></button>
         <button class="upload-option" type="button" data-source="files">${icon('lucide/folder.svg')}<span>Choose from files</span></button>
-        <button class="upload-option" type="button" data-source="camera">${icon('upload-options/camera.svg')}<span>Camera</span></button>
-        <button class="upload-option" type="button" data-source="link">${icon('upload-options/link.svg')}<span>Request a link</span></button>
-        <details class="upload-options-more"><summary><span>More</span>${icon('lucide/chevron-down.svg')}</summary>
-          <button class="upload-option" type="button" data-source="drive"><span class="upload-option-brand"><img src="${asset('upload-options/google-drive.png')}" alt=""></span><span>Google Drive</span></button>
-          <button class="upload-option" type="button" data-source="onedrive"><span class="upload-option-brand"><img src="${asset('upload-options/onedrive.png')}" alt=""></span><span>OneDrive</span></button>
-        </details>
+        <button class="upload-option" type="button" data-source="camera">${icon('upload-options/camera.svg')}<span>Scan document</span></button>
+        <div class="upload-option-tiles">
+          <button class="upload-option-tile" type="button" data-source="drive"><img src="${asset('upload-options/google-drive.png')}" alt=""><span>Google Drive</span></button>
+          <button class="upload-option-tile" type="button" data-source="onedrive"><img src="${asset('upload-options/onedrive.png')}" alt=""><span>OneDrive</span></button>
+        </div>
+        <div class="upload-option upload-option-inbox"><img class="upload-option-mail" src="${asset('upload-options/mail.png')}" alt=""><span class="upload-option-copy"><span>Mail document to Mosey inbox</span><small>${inboxAddress}</small></span><button class="upload-option-copy-button" type="button" data-copy-inbox aria-label="Copy Mosey inbox email address">${icon('upload-options/copy.svg')}</button></div>
         <p class="upload-options-status" role="status" aria-live="polite"></p>
         <input id="upload-options-files" type="file" accept=".pdf,.png,.jpg,.jpeg" multiple hidden>
         <input id="upload-options-camera" type="file" accept="image/jpeg,image/png" capture="environment" hidden>
@@ -70,6 +80,10 @@
       const state = currentUpload();
       if (state) destination('detail', state.batchId);
       else refresh(null);
+    };
+    sheet.querySelector('[data-copy-inbox]').onclick = async () => {
+      try { await navigator.clipboard.writeText(inboxAddress); message('Mosey inbox address copied.'); }
+      catch { message('Copy not available here. Your Mosey inbox address is ' + inboxAddress + '.'); }
     };
     sheet.querySelector('.upload-options-close').onclick = event => close(event.detail === 0);
     sheet.addEventListener('cancel', event => { event.preventDefault(); close(true); });
@@ -112,7 +126,6 @@
     const shell = document.querySelector('.app-shell');
     sheet.style.width = shell ? `${shell.getBoundingClientRect().width}px` : '';
     sheet.querySelectorAll('[role="status"],[role="alert"]').forEach(element => element.textContent = '');
-    sheet.querySelector('details').open = false;
     refresh();
     sheet.classList.toggle('instant', keyboard);
     document.documentElement.classList.add('upload-options-open');

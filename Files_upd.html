@@ -64,7 +64,7 @@
   <body>
     <div id="root"></div>
   <script src="assets/ovie-upload-flow.js?v=20261201a"></script>
-  <script src="assets/ovie-upload-options.js?v=20261201a"></script>
+  <script src="assets/ovie-upload-options.js?v=20261204i"></script>
   <script src="assets/ovie-upload-indicator.js?v=20260911e"></script>
   <script src="assets/ovie-files-processing.js?v=20261201g"></script>
   <script src="assets/ovie-files-nav.js?v=20261105a"></script>
@@ -1807,6 +1807,323 @@ const askOvieFab = { focus: (options) => document.querySelector('.ask-fab')?.foc
 })();
 </script>
 <!--ASKHOME-END-->
+<!--SHARE-FLOW-START-->
+<style id="share-flow-css">
+.sh-scope{
+  --sh-primary:#6b4062; --sh-primary-dark:#54324d; --sh-soft:#f5edf3;
+  --sh-dis-bg:#e8dee5; --sh-dis-text:#795972;
+  --sh-text:#111111; --sh-text2:#333a3d; --sh-text3:#5f6368;
+  --sh-surface:#ffffff; --sh-canvas:#f6f6f6; --sh-backdrop:#e3e3e3;
+  --sh-border:#d8dddb; --sh-line:#ecefed; --sh-danger:#a63a33;
+  --sh-ring:0 0 0 3px rgba(107,64,98,.24);
+  --sh-radius:12px;
+  --sh-ease-out:cubic-bezier(.23,1,.32,1);
+  --sh-ease-drawer:cubic-bezier(.32,.72,0,1);
+  font-family:Figtree,system-ui,sans-serif;font-size:14px;line-height:20px;color:var(--sh-text);
+}
+html.sh-lock,html.sh-lock body{overflow:hidden}
+.sh-scope *{box-sizing:border-box}
+:where(.sh-scope) :is(h1,h2,p){margin:0}
+.sh-scope :where(button,input,select){font:inherit;color:inherit}
+.sh-scope :where(button){cursor:pointer}
+.sh-scope svg{display:block;flex:0 0 auto}
+.sh-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh-scope :focus-visible{outline:none;box-shadow:var(--sh-ring)}
+.sh-scope input:focus-visible,.sh-scope select:focus-visible{border-color:var(--sh-primary)}
+.sh-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* sheets reuse MyFiles' folder-actions-dialog / sheet-header chrome, at the Files shell width */
+dialog.sh-dialog{width:min(100%,390px)}
+.folder-actions-sheet .sh-sheet-body{padding-bottom:4px}
+.sh-util{width:44px;height:44px;padding:0;border:0;border-radius:var(--sh-radius);background:transparent;color:#111;display:grid;place-items:center;flex:0 0 auto;transition:transform 160ms var(--sh-ease-out)}
+.sh-util:active{transform:scale(.96)}
+/* buttons */
+.sh-btn{width:100%;min-height:44px;padding:0 16px;border-radius:var(--sh-radius);border:1px solid transparent;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 160ms var(--sh-ease-out),background-color 200ms ease}
+.sh-btn:active:not(:disabled){transform:scale(.97)}
+.sh-primary{background:var(--sh-primary);color:#fff}
+.sh-primary:disabled{background:var(--sh-dis-bg);color:var(--sh-dis-text);cursor:not-allowed}
+.sh-secondary{background:transparent;color:var(--sh-primary);border-color:transparent}
+@media (hover:hover) and (pointer:fine){.sh-primary:hover:not(:disabled){background:var(--sh-primary-dark)}.sh-secondary:hover{background:var(--sh-soft)}}
+
+/* privacy */
+#shPrivacy .sheet-header{border-bottom:1px solid var(--sh-line);margin:0 -16px;padding:0 16px}
+.sh-privacy{padding-top:16px}
+.sh-privacy p{color:var(--sh-text3)}
+.sh-privacy p+p{margin-top:12px}
+.sh-privacy .sh-btn{margin-top:20px}
+.sh-ack{display:flex;align-items:flex-start;gap:12px;margin:16px 0;cursor:pointer;min-height:44px}
+.sh-ack input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--sh-primary);flex:0 0 auto}
+.sh-ack span{color:var(--sh-text2)}
+
+/* share page */
+.sh-page{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--sh-backdrop)}
+.sh-page[hidden]{display:none}
+.sh-col{width:min(100%,390px);min-height:100%;margin:0 auto;background:var(--sh-canvas)}
+.sh-top{background:var(--sh-surface);display:flex;align-items:center;gap:8px;padding:12px 8px 12px 16px;border-bottom:1px solid var(--sh-line)}
+.sh-title{flex:1}
+.sh-title h1{font-size:18px;line-height:24px;font-weight:600}
+.sh-title p{font-size:12px;line-height:16px;color:var(--sh-text3);margin-top:4px}
+
+
+.sh-main{padding:18px 16px 40px}
+:where(.sh-scope) fieldset{border:0;margin:0;padding:0;min-width:0}
+.sh-policy-block{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sh-policy-icon{width:44px;height:44px;border-radius:var(--sh-radius);background:#e3e3e3;color:#5f6368;display:grid;place-items:center;flex:0 0 auto}
+.sh-policy-text{flex:1;min-width:0}
+.sh-policy-block p{font-size:14px;line-height:20px}
+.sh-policy-block p+p{margin-top:4px}
+.sh-policy-block #shPolicyName{color:var(--sh-text3);font-weight:600}
+.sh-policy-block #shPolicyNumber{color:var(--sh-text3);font-size:12px;line-height:16px}
+.sh-section-heading{font-size:12px;line-height:16px;font-weight:600;color:var(--sh-text3);text-transform:uppercase}
+.sh-scope .sh-options{margin-top:4px;padding:0 16px;border-radius:var(--sh-radius);background:var(--sh-surface)}
+.sh-opt{display:flex;align-items:flex-start;gap:12px;min-height:56px;padding:12px 0;border-bottom:1px solid var(--sh-line);cursor:pointer}
+.sh-opt:last-child{border-bottom:0}
+.sh-opt-copy{flex:1;min-width:0}
+.sh-opt-name{display:block;font-weight:400}
+.sh-opt-sub{display:block;margin-top:2px;font-size:12px;line-height:16px;font-weight:400;color:var(--sh-text3)}
+.sh-opt input{width:20px;height:20px;margin:0;accent-color:var(--sh-primary);flex:0 0 auto}
+.sh-opt.selected .sh-opt-name{color:var(--sh-primary);font-weight:600}
+.sh-opt:has(input:focus-visible){border-radius:var(--sh-radius);box-shadow:var(--sh-ring)}
+.sh-mask-note{color:var(--sh-text3);margin-top:12px}
+.sh-mask-note[hidden]{display:none}
+.sh-link{border:0;background:none;padding:0;color:var(--sh-primary);font-weight:600;min-height:20px}
+.sh-field{display:flex;flex-direction:column;gap:4px;margin-top:18px}
+.sh-field label{font-size:12px;line-height:16px;font-weight:600;color:var(--sh-text3);text-transform:uppercase}
+.sh-control{min-height:48px;width:100%;padding:0 12px;border:1px solid var(--sh-border);border-radius:var(--sh-radius);background:#fff}
+.sh-control::placeholder{color:var(--sh-text3)}
+.sh-scope select.sh-control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b4062' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px 20px}
+.sh-err{color:var(--sh-danger);font-size:12px;line-height:16px}
+.sh-divider{height:0;margin:24px 0 0;border:0;border-top:1px solid var(--sh-border)}
+.sh-share-mail{margin-top:24px}
+.sh-scope .sh-copy:disabled{opacity:.4;cursor:not-allowed}
+.sh-email-hint{text-align:center;color:var(--sh-text3);font-size:12px;line-height:16px;margin-top:8px}
+.sh-err:empty{display:none}
+.sh-or{text-align:center;color:var(--sh-text3);font-size:12px;line-height:16px;margin-top:12px}
+.sh-scope .sh-copy{width:auto;margin:4px auto 0;padding:0 4px;border:0;border-radius:6px;background:transparent}
+@media (hover:hover) and (pointer:fine){.sh-scope .sh-copy:hover{background:transparent;color:var(--sh-primary-dark)}}
+.sh-notice{text-align:center;color:var(--sh-text3);font-size:12px;line-height:16px;margin-top:12px}
+.sh-legal{text-align:center;font-size:12px;line-height:16px;font-weight:600;margin-top:16px}
+.sh-legal a{color:var(--sh-text3);text-decoration:none}
+
+/* masking: eye / eye-off reveal controls */
+.sh-mask-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 4px;border-bottom:1px solid var(--sh-line)}
+.sh-mask-copy{flex:1;min-width:0}
+.sh-mask-name{display:block;font-weight:600}
+.sh-mask-example{display:block;font-size:12px;line-height:16px;color:var(--sh-text3);margin-top:2px}
+.sh-eye{width:44px;height:44px;border:0;border-radius:var(--sh-radius);background:transparent;color:#5f6368;display:grid;place-items:center;flex:0 0 auto;transition:transform 160ms var(--sh-ease-out),background-color 200ms ease}
+.sh-eye:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.sh-eye:hover{background:var(--sh-soft)}}
+.sh-foot{padding:16px 0 0}
+
+/* toast */
+.sh-toast{position:fixed;z-index:1200;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));width:min(calc(100% - 32px),448px);padding:12px 14px;border-radius:10px;background:#111;color:#fff;opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity 200ms var(--sh-ease-out),transform 200ms var(--sh-ease-out)}
+.sh-toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .sh-util:active,.sh-btn:active:not(:disabled){transform:none}
+  .sh-toast{transform:translate(-50%,0);transition:opacity 125ms ease}
+}
+</style>
+
+<div class="sh-scope" id="shScope">
+  <!-- Share page -->
+  <section class="sh-page" id="shPage" role="region" aria-labelledby="shTitle" hidden>
+    <div class="sh-col">
+      <header class="sh-top">
+        <div class="sh-title">
+          <h1 id="shTitle" tabindex="-1">Share</h1>
+        </div>
+        <button class="sh-util strong" type="button" id="shClose" aria-label="Close">
+          <svg class="sh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <main class="sh-main">
+        <div class="sh-policy-block">
+          <span class="sh-policy-icon" aria-hidden="true"><svg class="sh-ic" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+          <div class="sh-policy-text">
+            <p class="sh-policy-line" id="shPolicyName"></p>
+            <p class="sh-policy-line" id="shPolicyNumber"></p>
+          </div>
+        </div>
+        <h2 class="sh-section-heading" id="shChooseHeading">Choose what to share</h2>
+        <fieldset class="sh-options" aria-labelledby="shChooseHeading">
+          <label class="sh-opt selected" id="shOptBoth">
+            <input type="radio" name="shScopeRadio" value="both" checked>
+            <span class="sh-opt-copy"><span class="sh-opt-name">Policy docs + Policy summary</span><span class="sh-opt-sub">All policy documents along with the policy summary</span></span>
+          </label>
+          <label class="sh-opt" id="shOptSummary">
+            <input type="radio" name="shScopeRadio" value="summary">
+            <span class="sh-opt-copy"><span class="sh-opt-name">Policy summary only</span><span class="sh-opt-sub">Policy summary with additional masking options</span></span>
+          </label>
+        </fieldset>
+
+        <p class="sh-mask-note" id="shMaskNote" hidden>Sensitive details are hidden before sharing. <button class="sh-link" type="button" id="shManage">Manage what’s shared</button></p>
+
+        <div class="sh-field">
+          <label for="shExpiry">Select expiry</label>
+          <select class="sh-control" id="shExpiry">
+            <option>24 hours</option>
+            <option>7 days</option>
+            <option selected>1 month</option>
+          </select>
+        </div>
+        <div class="sh-field">
+          <label for="shEmail">Recipient email</label>
+          <input class="sh-control sh-email" id="shEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@example.com" required aria-required="true" aria-describedby="shEmailErr">
+          <div class="sh-err" id="shEmailErr" role="alert"></div>
+        </div>
+        <hr class="sh-divider">
+
+                <button class="sh-btn sh-primary sh-share-mail" type="button" id="shEmailBtn" disabled>Share via mail</button>
+        <p class="sh-or" aria-hidden="true">OR</p>
+        <button class="sh-btn sh-secondary sh-copy" type="button" id="shCopyBtn" disabled><svg class="sh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy secure link</button>
+        <p class="sh-notice">Only the recipient can view the shared information by signing in with the email address above, until the link expires.</p>
+        <p class="sh-legal"><a href="#">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a></p>
+      </main>
+    </div>
+  </section>
+
+  <!-- Privacy confirmation sheet (same chrome as the MyFiles policy options sheet) -->
+  <dialog class="folder-actions-dialog sh-dialog" id="shPrivacy" aria-labelledby="shPrivacyTitle">
+    <div class="folder-actions-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="shPrivacyTitle">Share</h2>
+        <button type="button" class="icon-button" data-sh-close aria-label="Close share"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <div class="sh-sheet-body sh-privacy">
+        <p>This insight contains sensitive personal information protected under privacy laws. If you share it with individuals or organizations that are not legally bound by those laws, the information may be further disclosed and may no longer remain protected. OVIE is not responsible for consequences arising from your decision to share this information.</p>
+        <p>By selecting “Confirm Sharing,” you acknowledge and accept these terms.</p>
+        <button class="sh-btn sh-primary" type="button" id="shConfirm">Confirm Sharing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Masking sheet -->
+  <dialog class="folder-actions-dialog sh-dialog" id="shMask" aria-labelledby="shMaskTitle">
+    <div class="folder-actions-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="shMaskTitle">Manage what’s shared</h2>
+        <button type="button" class="icon-button" data-sh-close aria-label="Close manage what’s shared"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <div class="sh-sheet-body">
+        <div id="shMaskList"></div>
+        <div class="sh-foot"><button class="sh-btn sh-primary" type="button" data-sh-close>Done</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sh-toast" id="shToast" role="status" aria-live="polite"></div>
+</div>
+
+<script id="share-flow-js">
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var opener=null,openerLabel='',policy=null,returnFocus=null;
+  function restore(){var el=returnFocus;if(!el||!document.contains(el)){var l=returnFocus&&returnFocus.getAttribute&&returnFocus.getAttribute('aria-label')||openerLabel;el=l?document.querySelector('button[aria-label="'+l.replace(/"/g,'\\"')+'"]'):null}if(el)el.focus()}
+
+  /* remember which control opened the bottom sheet, for focus restoration */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b&&!b.closest('dialog')){opener=b;openerLabel=b.getAttribute('aria-label')||''}
+  },true);
+
+  function openSheet(d){
+    d.classList.remove('is-visible');d.showModal();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('is-visible')})});
+  }
+  function closeSheet(d,cb){
+    if(!d.open)return;
+    d.classList.remove('is-visible');
+    var ms=matchMedia('(prefers-reduced-motion: reduce)').matches?125:260;
+    setTimeout(function(){d.close();if(cb)cb();else restore()},ms);
+  }
+  $$('dialog.sh-dialog').forEach(function(d){
+    d.addEventListener('cancel',function(e){e.preventDefault();closeSheet(d)});
+    d.addEventListener('click',function(e){if(e.target===d)closeSheet(d)});
+    $$('[data-sh-close]',d).forEach(function(b){b.addEventListener('click',function(){closeSheet(d)})});
+  });
+
+  /* entry: Share row in the policy bottom sheet */
+  window.addEventListener('ovie-share',function(e){
+    policy=e.detail||{};
+    returnFocus=opener;
+    openSheet($('#shPrivacy'));
+  });
+
+  /* confirm -> share page */
+  var page=$('#shPage');
+  $('#shConfirm').addEventListener('click',function(){
+    closeSheet($('#shPrivacy'),function(){
+      var n=String(policy.policyNumber||'');
+      $('#shPolicyName').textContent=policy.title||'Policy';
+      $('#shPolicyNumber').textContent=n||'';
+      $('#shPolicyNumber').hidden=!n;
+      $('input[name=shScopeRadio][value=both]').checked=true;syncScope();
+      page.hidden=false;document.documentElement.classList.add('sh-lock');
+      page.scrollTop=0;$('#shTitle').focus();
+    });
+  });
+  $('#shClose').addEventListener('click',function(){
+    page.hidden=true;document.documentElement.classList.remove('sh-lock');
+    restore();
+  });
+
+  /* what to share */
+  function syncScope(){
+    var v=$('input[name=shScopeRadio]:checked').value;
+    $('#shOptBoth').classList.toggle('selected',v==='both');
+    $('#shOptSummary').classList.toggle('selected',v==='summary');
+    $('#shMaskNote').hidden=v!=='summary';
+  }
+  $$('input[name=shScopeRadio]').forEach(function(r){r.addEventListener('change',syncScope)});
+
+  /* masking sheet */
+  var EYE='<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>';
+  var EYE_OFF='<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>';
+  /* label, real value, masked value */
+  var fields=[
+    ['Policyholder name','Jordan Rivera','J••• R•••'],
+    ['Mailing address','418 Elm St, Austin, TX','•••• •••, ••••••, ••'],
+    ['Policy number','PU202610438389','••8389'],
+    ['Date of birth','Mar 14, 1986','••/••/••••'],
+    ['Phone and email','(512) 555-0142 · jordan@example.com','(•••) •••-•••• · j•••@•••.com'],
+    ['Premium amount','$1,284','$•,•••']
+  ];
+  var maskHidden=fields.map(function(){return true});
+  function renderMask(){
+    $('#shMaskList').innerHTML=fields.map(function(f,i){
+      var hid=maskHidden[i];
+      return '<div class="sh-mask-row"><span class="sh-mask-copy"><span class="sh-mask-name">'+f[0]+'</span><span class="sh-mask-example">'+(hid?f[2]:f[1])+'</span></span>'
+        +'<button class="sh-eye" type="button" data-i="'+i+'" aria-label="'+(hid?'Show ':'Hide ')+f[0]+'"><svg class="sh-ic" viewBox="0 0 24 24" aria-hidden="true">'+(hid?EYE_OFF:EYE)+'</svg></button></div>';
+    }).join('');
+  }
+  renderMask();
+  $('#shMaskList').addEventListener('click',function(e){
+    var b=e.target.closest('.sh-eye');if(!b)return;
+    var i=+b.dataset.i;maskHidden[i]=!maskHidden[i];renderMask();
+    var nb=$('#shMaskList .sh-eye[data-i="'+i+'"]');if(nb)nb.focus();
+  });
+  $('#shManage').addEventListener('click',function(e){returnFocus=e.currentTarget;openSheet($('#shMask'))});
+  $('#shMask').addEventListener('close',function(){/* focus returns to Manage via closeSheet */});
+
+  /* email + actions */
+  var copyBtn=$('#shCopyBtn'),email=$('#shEmail'),btn=$('#shEmailBtn'),err=$('#shEmailErr'),re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  email.addEventListener('input',function(){var ok=re.test(email.value.trim());btn.disabled=!ok;copyBtn.disabled=!ok;if(ok)err.textContent=''});
+  email.addEventListener('blur',function(){var v=email.value.trim();if(!v)err.textContent='Recipient email is required to share.';else if(!re.test(v))err.textContent='Enter a valid email address.'});
+  var toast=$('#shToast'),tt;
+  function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3000)}
+  btn.addEventListener('click',function(){show('Secure link sent to '+email.value.trim())});
+  $('#shCopyBtn').addEventListener('click',function(){
+    try{navigator.clipboard&&navigator.clipboard.writeText('https://ovie.example/s/demo')}catch(x){}
+    show('Secure link copied');
+  });
+})();
+</script>
+<!--SHARE-FLOW-END-->
+<script src="assets/ovie-files-policy-actions.js?v=20261204a"></script>
 <script src="assets/ovie-more-sheet.js?v=20261105a"></script>
 </body>
 </html>

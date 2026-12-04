@@ -6,7 +6,7 @@
   const selector = '#uploadPolicy,.upload-nav,[data-upload-entry]';
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('ovie-upload-nav.css?v=20260911e', scriptUrl).href;
+  css.href = new URL('ovie-upload-nav.css?v=20261204i', scriptUrl).href;
   document.head.append(css);
   function read() { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
   let toastTimer,toastBatch;
