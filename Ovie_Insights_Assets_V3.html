@@ -156,6 +156,129 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .ctile.r .ct-val{color:var(--mod)}.ctile.o .ct-val{color:var(--danger)}
 .ct-basis{font-size:12px;line-height:16px;color:var(--text3);margin-top:-2px}
 
+/* possible-duplicate asset questions: Mosey asks them in a chat bottom sheet that opens on landing while any are
+   unresolved; the ? button in the top bar reopens it. The sheet reuses the shared bottom-sheet transition; the
+   conversation itself appears instantly (no new motion). */
+.tile.flag{position:relative;overflow:visible}
+.tile .flagb{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--warn-bg);border:1px solid var(--warn-line);color:#8A5A06}
+.tile .flagb .ic{width:16px;height:16px}
+.topbar .q-help{margin-left:auto;margin-right:-10px;background:var(--canvas);color:var(--text3)}
+.topbar .q-help .ic{width:22px;height:22px}
+.topbar .q-help:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+@media (hover:hover) and (pointer:fine){.topbar .q-help:hover{background:var(--primary-soft)}}
+.sheet.chat{display:flex;flex-direction:column;height:86%;overflow:hidden;padding:8px 0 0;background:var(--canvas)}
+.sheet.chat .sh{flex:none;margin:0;padding:0 16px;border-bottom:1px solid var(--line)}
+.cbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.cbody::-webkit-scrollbar{display:none}
+/* Question screen uses the Ask Mosey sheet header: leading 44px icon slot (question mark in place of the menu), title, close. */
+.sheet.chat{background:var(--surface);padding-top:8px}
+.sheet.chat .sh.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.sheet.chat .chat-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.sheet.chat .chat-heading h2{margin:0;font-size:18px;line-height:24px;font-weight:600;display:block}
+.sheet.chat .chat-qicon{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;color:var(--text3)}
+.sheet.chat .chat-qicon .ic{width:22px;height:22px}
+.sheet.chat .sh .icon-button.x{background:transparent;margin-right:-12px}
+.sheet.chat .cbody{background:var(--canvas)}
+.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.msg b{font-weight:600}
+.msg.m{align-self:flex-start;background:var(--surface);color:var(--text)}
+.msg.u{align-self:flex-end;background:var(--primary);color:#fff}
+.qbox{align-self:stretch;margin:0;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.qn{margin:0 0 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--text3)}
+.qt{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--text)}
+.qcand{margin:12px 0 4px;padding:12px;border-radius:var(--radius);background:var(--canvas);display:flex;flex-direction:column;gap:8px}
+.qcand div{display:flex;flex-direction:column;font-size:14px;line-height:20px}
+.qcand b{font-weight:600}
+.qcand span{font-size:12px;line-height:16px;color:var(--text3)}
+.qopt{display:flex;align-items:center;gap:12px;min-height:56px;margin-top:8px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);cursor:pointer}
+.qopt input{flex:none;order:2;width:20px;height:20px;margin:0;accent-color:var(--primary)}
+.qopt .qo{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px;line-height:20px;font-weight:600;color:var(--text)}
+.qopt .qo span{font-size:12px;line-height:16px;font-weight:400;color:var(--text3)}
+.qopt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.qopt:has(input:checked) .qo{color:var(--primary)}
+.qopt:has(input:focus-visible){border-color:var(--primary);box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+.qother{margin-top:8px}
+.qother[hidden]{display:none}
+.qother label{display:block;margin-bottom:4px;font-size:12px;line-height:16px;font-weight:600;color:var(--text2)}
+.qother input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font:inherit;font-size:14px;line-height:20px}
+.qother input::placeholder{color:var(--text3)}
+.qother input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+.qsend{width:100%;min-height:44px;margin-top:12px;border:0;border-radius:var(--radius);background:var(--primary);color:#fff;font-size:14px;line-height:20px;font-weight:600;text-transform:none;letter-spacing:0;transition:transform .16s var(--ease)}
+.qsend:active:not(:disabled){transform:scale(.97);background:var(--primary-dark)}
+.qsend:disabled{background:#E8DEE5;color:#795972;cursor:default}
+.qnav{margin-top:12px;display:flex;justify-content:space-between;gap:8px}
+.qstep{min-height:44px;padding:0 12px;border:0;border-radius:var(--radius);display:inline-flex;align-items:center;gap:4px;background:transparent;color:var(--primary);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
+.qstep .ic{width:18px;height:18px}
+.qstep:disabled{color:var(--text3);opacity:.5;cursor:default}
+.qstep:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+@media (hover:hover) and (pointer:fine){.qstep:hover:not(:disabled){background:var(--primary-soft)}}
+.qsend:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+/* Question card: stepper on top, bold question, divider-separated radio rows, pill Send (inspired by the iOS "Asking questions" sheet). */
+.qbox{padding:12px 16px 16px;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(17,17,17,.06)}
+.qtop{display:flex;align-items:center;gap:2px;margin:0 0 4px -8px}
+.qtop .qn{margin:0;padding:0 4px;font-size:14px;line-height:20px;font-weight:400;color:var(--text3)}
+.qarrow{width:32px;height:32px;padding:0;border:0;border-radius:999px;display:grid;place-items:center;background:transparent;color:var(--text);cursor:pointer}
+.qarrow .ic{width:18px;height:18px}
+.qarrow:disabled{color:var(--text3);opacity:.4;cursor:default}
+.qarrow:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+@media (hover:hover) and (pointer:fine){.qarrow:hover:not(:disabled){background:var(--canvas)}}
+.qbox .qt{font-size:16px;line-height:22px;font-weight:600}
+.qbox .qs{margin:2px 0 0;font-size:12px;line-height:16px;color:var(--text3)}
+.qbox .qcand{margin:12px 0 4px}
+.qbox [role=radiogroup]{display:flex;flex-direction:column}
+.qbox .qopt{margin:0;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.qbox .qopt:last-child{border-bottom:0}
+.qbox .qopt input{order:0;appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);display:grid;place-items:center}
+.qbox .qopt input:checked{border-color:var(--text);background:var(--text)}
+.qbox .qopt input:checked::after{content:"";width:10px;height:6px;margin-top:-2px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.qbox .qopt:has(input:checked){background:transparent;border-color:var(--line)}
+.qbox .qopt:has(input:checked) .qo{color:var(--text)}
+.qbox .qopt:has(input:focus-visible){box-shadow:none}
+.qbox .qopt input:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+.qfoot{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.qfoot .qother{flex:1;min-width:0;margin:0}
+.qfoot .qother input{border:0;min-height:36px;padding:0;background:transparent;box-shadow:none}
+.qfoot .qother input:focus{box-shadow:none}
+.qfoot .qsend{width:auto;min-width:72px;margin:0 0 0 auto;padding:0 20px;min-height:36px;border-radius:999px;background:var(--text)}
+.qfoot .qsend:active:not(:disabled){background:#333}
+.qfoot .qsend:disabled{background:#E3E5E4;color:#8A9093}
+@media (hover:hover) and (pointer:fine){.qfoot .qsend:hover:not(:disabled){background:#333}}
+/* Ovie styling: plum primary, 12px corners, shared focus ring (overrides the neutral/black treatment above). */
+.qbox{border-radius:var(--radius);box-shadow:none;border:1px solid var(--border)}
+.qbox .qopt input:checked{border-color:var(--primary);background:var(--primary)}
+.qbox .qopt:has(input:checked) .qo{color:var(--primary)}
+.qfoot .qsend{min-width:88px;min-height:44px;border-radius:var(--radius);background:var(--primary);color:#fff}
+.qfoot .qsend:active:not(:disabled){background:var(--primary-dark)}
+.qfoot .qsend:disabled{background:#E8DEE5;color:#795972}
+@media (hover:hover) and (pointer:fine){.qfoot .qsend:hover:not(:disabled){background:var(--primary-dark)}}
+.qarrow{color:var(--primary)}
+.qarrow:disabled{color:var(--text3)}
+@media (hover:hover) and (pointer:fine){.qarrow:hover:not(:disabled){background:var(--primary-soft)}}
+/* DESIGN.md radio rule: native 20px radio at the trailing edge, plum when selected (no check mark). "Other" opens a full-width field with Send beneath it. */
+.qbox .qopt input{order:2;appearance:auto;-webkit-appearance:auto;width:20px;height:20px;border:0;border-radius:0;background:none;display:inline-block;accent-color:var(--primary)}
+.qbox .qopt input:checked{border:0;background:none}
+.qbox .qopt input:checked::after{content:none}
+.qfoot{flex-direction:column;align-items:stretch;gap:12px}
+.qfoot .qother{flex:none;width:100%}
+.qfoot .qother input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.qfoot .qother input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+.qfoot .qsend{width:100%;margin:0}
+/* Radio sits to the left of the option text. */
+.qbox .qopt input{order:0}
+.qend{align-self:stretch;padding-top:4px}
+.qend-btn{min-height:44px;padding:0 16px;border-radius:var(--radius);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;transition:transform .16s var(--ease)}
+.qend-btn:active{transform:scale(.97)}
+.qend-btn.primary{border:0;background:var(--primary);color:#fff}
+.qend-btn.secondary{border:1px solid var(--border);background:var(--surface);color:var(--primary)}
+.qend-btn:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(107,64,98,.24)}
+.qend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qend-btn.text{border:0;background:transparent;color:var(--primary);padding:0 12px}
+@media (hover:hover) and (pointer:fine){.qend-btn.text:hover{background:var(--primary-soft)}}
+@media (hover:hover) and (pointer:fine){.qend-btn.primary:hover{background:var(--primary-dark)}.qend-btn.secondary:hover{background:var(--primary-soft)}}
+@media (prefers-reduced-motion:reduce){.qend-btn:active{transform:none}}
+@media (hover:hover) and (pointer:fine){.qsend:hover:not(:disabled){background:var(--primary-dark)}}
+.chat-fine{flex:none;margin:0;padding:8px 16px 12px;font-size:12px;line-height:16px;color:var(--text3);text-align:center;border-top:1px solid var(--line);background:var(--surface)}
+
 /* bottom bar: nav pill + Ask FAB */
 .bottom-bar{position:absolute;z-index:4;left:16px;right:16px;bottom:8px;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
 .bottom-bar>*{pointer-events:auto}
@@ -166,7 +289,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .nav .ic{width:22px;height:22px}
 .ask-fab{flex:none;width:56px;height:56px;margin-bottom:8px;border:0;border-radius:999px;display:grid;place-items:center;color:#fff;background:linear-gradient(90deg,#BD4BA5 0%,#5C2E8B 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 8px rgba(84,50,77,.28);transition:transform .16s var(--ease)}
 .ask-fab:active{transform:scale(.96)}
-.ask-fab svg{width:28px;height:28px}
+.ask-fab:has(.ask-fab-mark){box-sizing:border-box;width:58px;height:58px;padding:0;overflow:hidden;background:transparent;box-shadow:0 4px 8px rgba(17,17,17,.10)}
+.ask-fab .ask-fab-mark{display:block;width:100%;height:100%}
 
 /* sheet, toast */
 .scrim{position:absolute;inset:0;background:rgba(17,24,23,.58);z-index:6;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -217,7 +341,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
   <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
   <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
@@ -235,6 +359,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <symbol id="i-arrowleft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-mosey" viewBox="0 0 24 24"><path d="M8 4h8a5 5 0 0 1 5 5v5.5a4.5 4.5 0 0 1-4.5 4.5H15l-3 2.5V19H7.5A4.5 4.5 0 0 1 3 14.5V9a5 5 0 0 1 5-5Z"/><rect x="7.55" y="9.25" width="2.5" height="4.7" rx="1.25" fill="currentColor" stroke="none"/><rect x="13.95" y="9.25" width="2.5" height="4.7" rx="1.25" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
@@ -256,17 +382,1757 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="bottom-bar">
     <nav class="nav" aria-label="Primary navigation">
       <button type="button" data-href="index.html"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home</span></button>
-      <button type="button" aria-current="page" data-gotolist><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span>Insights</span></button>
+      <button type="button" aria-current="page" data-gotolist><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span>Coverage</span></button>
       <button type="button" data-href="Files_upd.html"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span>Files</span></button>
       <button type="button" data-toast="More is outside this prototype"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></span><span>More</span></button>
     </nav>
-    <button type="button" class="ask-fab" id="askFab" data-ask="*" aria-label="Ask Ovie"><svg class="ovie-assistant-mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8a5 5 0 0 1 5 5v5.5a4.5 4.5 0 0 1-4.5 4.5H15l-3 2.5V19H7.5A4.5 4.5 0 0 1 3 14.5V9a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.55" y="9.25" width="2.5" height="4.7" rx="1.25" fill="currentColor"/><rect x="13.95" y="9.25" width="2.5" height="4.7" rx="1.25" fill="currentColor"/></svg></button>
+    <button type="button" class="ask-fab" id="askFab" data-ask="*" aria-label="Ask Mosey"><svg class="ovie-assistant-mark ask-fab-mark" aria-hidden="true" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="54" height="54" rx="27" fill="url(#paint0_linear_askfab)"/><path d="M10 27C10 24.7675 10.4397 22.5569 11.294 20.4944C12.1484 18.4318 13.4006 16.5578 14.9792 14.9792C16.5578 13.4006 18.4318 12.1484 20.4944 11.294C22.5569 10.4397 24.7675 10 27 10C29.2325 10 31.4431 10.4397 33.5056 11.294C35.5682 12.1484 37.4422 13.4006 39.0208 14.9792C40.5994 16.5578 41.8516 18.4318 42.706 20.4944C43.5603 22.5569 44 24.7675 44 27C44 29.2325 43.5603 31.4431 42.706 33.5056C41.8516 35.5682 40.5994 37.4422 39.0208 39.0208C37.4422 40.5994 35.5682 41.8516 33.5056 42.706C31.4431 43.5603 29.2325 44 27 44C24.7675 44 22.5569 43.5603 20.4944 42.706C18.4318 41.8516 16.5578 40.5994 14.9792 39.0208C13.4006 37.4422 12.1484 35.5682 11.294 33.5056C10.4397 31.4431 10 29.2325 10 27ZM21.1633 36.7148C23.5348 38.1396 26.3455 38.6477 29.0657 38.1435C31.7859 37.6392 34.2277 36.1574 35.931 33.9773C37.6342 31.7972 38.4811 29.0694 38.3122 26.308C38.1433 23.5466 36.9701 20.9424 35.0139 18.9861C33.0576 17.0299 30.4534 15.8567 27.692 15.6878C24.9306 15.5189 22.2028 16.3658 20.0227 18.069C17.8426 19.7723 16.3608 22.2141 15.8565 24.9343C15.3523 27.6545 15.8604 30.4652 17.2852 32.8367L16.1023 37.8977L21.1633 36.7148Z" fill="white"/><defs><linearGradient id="paint0_linear_askfab" x1="51.3" y1="3.78" x2="2.16" y2="49.14" gradientUnits="userSpaceOnUse"><stop stop-color="#92237B"/><stop offset="1" stop-color="#6B4062"/></linearGradient></defs></svg></button>
   </div>
   <div class="scrim" id="scrim" data-close></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></div>
+  <div class="sheet chat" id="chat" role="dialog" aria-modal="true" aria-label="Ask Mosey"></div>
   <div class="toast" id="toast" role="status" hidden></div>
 </main>
 </div>
+
+<style id="ask-home-css">
+.ask-sheet, .policy-picker-sheet, .askhome-toast {
+        font-family: Figtree, system-ui, sans-serif;
+        color: #111;
+        background: #f6f6f6;
+        font-synthesis: none;
+        --primary: #6b4062;
+        --primary-dark: #54324d;
+        --primary-soft: #f5edf3;
+        --text-primary: #111111;
+        --text-secondary: #333a3d;
+        --text-tertiary: #5f6368;
+        --surface: #ffffff;
+        --canvas: #f6f6f6;
+        --line: #ecefed;
+        --border: #d8dddb;
+        --radius: 12px;
+        --ink: #111111;
+        --copy: #333a3d;
+        --muted: #5f6368;
+        --border-soft: #ecefed;
+        --bg-subtle: #f6f6f6;
+        --success: #0d7d07;
+        --danger: #a63a33;
+        --focus: #6b4062;
+        --ai-gradient-start: #bd4ba5;
+        --ai-gradient-end: #5c2e8b;
+        --nav-height: 72px;
+        --z-fab: 450;
+        --z-backdrop: 500;
+        --z-sheet: 700;
+        --z-toast: 900;
+        --ease: cubic-bezier(0.23, 1, 0.32, 1);
+        --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --motion-duration-press: 160ms;
+        --motion-duration-standard: 200ms;
+        --motion-duration-overlay: 260ms;
+        --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      }
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ask-sheet, .policy-picker-sheet { font-family: Figtree, system-ui, sans-serif; font-size: 14px; line-height: 20px; }
+.ask-sheet .section-heading, .policy-picker-sheet .section-heading { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+.ovie-assistant-mark {
+        width: 24px;
+        height: 24px;
+        display: block;
+        flex: 0 0 auto;
+        overflow: visible;
+      }
+      .askhome-toast {
+        position: fixed;
+        z-index: var(--z-toast);
+        left: 50%;
+        bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+        width: min(calc(100% - 32px), 448px);
+        padding: 12px 14px;
+        transform: translate(-50%, 16px);
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      }
+.askhome-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .ask-sheet {
+      position: fixed;
+      z-index: var(--z-sheet);
+      inset: auto auto var(--keyboard-inset, 0px) 50%;
+      width: min(100%, 480px);
+      max-width: none;
+      max-height: min(calc(var(--visual-viewport-height, 100dvh) - 12px), 560px);
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 -4px 8px rgba(17, 17, 17, .12);
+      opacity: 1;
+      transform: translate(-50%, 100%);
+      transition: transform var(--motion-duration-overlay) var(--motion-ease-drawer);
+      will-change: transform;
+    }
+
+    .ask-sheet[open].is-visible { transform: translate(-50%, 0); }
+
+    /* The desktop keyboard preview adds ~250px to the compact sheet; give it room so its bottom bar stays visible. */
+    .ask-sheet.show-android-keyboard-preview:not(.chat-view):not(.is-resized) {
+      max-height: min(calc(var(--visual-viewport-height, 100dvh) - 12px), 640px);
+    }
+
+    .ask-sheet.chat-view {
+      inset: calc(var(--visual-viewport-top, 0px) + 52px) auto auto 50%;
+      width: min(100%, 480px);
+      height: calc(var(--visual-viewport-height, 100dvh) - 52px);
+      max-height: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      transform: translate(-50%, 0);
+    }
+
+    .ask-sheet[open].is-visible.chat-view { transform: translate(-50%, 0); }
+    .ask-sheet.chat-view:not(.is-visible) { transform: translate(-50%, 100%); }
+
+    .ask-sheet::backdrop {
+      z-index: var(--z-backdrop);
+      background: rgba(17, 24, 23, .58);
+      opacity: 0;
+      transition: opacity var(--motion-duration-overlay) var(--motion-ease-out);
+    }
+
+    .ask-sheet.is-visible::backdrop { opacity: 1; }
+
+    .ask-sheet-inner {
+      padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .ask-sheet.chat-view .ask-sheet-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+
+    .ask-sheet.chat-view .ask-sheet-header {
+      flex: 0 0 auto;
+      margin: 0 -16px 0;
+      padding: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    :is(.ask-sheet,.policy-picker-sheet) .sheet-handle {
+      width: 36px;
+      height: 4px;
+      margin: 0 auto 8px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+
+    .ask-sheet-header {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ---------- Resizable sheet: the handle drags the sheet between snap heights; far down dismisses ---------- */
+    .ask-sheet-handle {
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+    }
+    /* 44px-tall hit area around the 4px bar. */
+    .ask-sheet-handle::before { content: ""; position: absolute; inset: -20px -48px; }
+    .ask-sheet-handle:active { cursor: grabbing; }
+    .ask-sheet-handle:focus-visible { outline-offset: 6px; }
+    .ask-sheet.is-resized.chat-view,
+    .ask-sheet.is-resized {
+      inset: auto auto var(--keyboard-inset, 0px) 50%;
+      height: var(--ask-sheet-height);
+      max-height: none;
+      transition:
+        transform var(--motion-duration-overlay) var(--motion-ease-drawer),
+        height var(--motion-duration-overlay) var(--motion-ease-drawer);
+    }
+    .ask-sheet.is-resized .ask-sheet-inner { height: 100%; display: flex; flex-direction: column; }
+    .ask-sheet.is-resized .ask-sheet-header,
+    .ask-sheet.is-resized .ask-greeting { flex: 0 0 auto; }
+    .ask-sheet.is-resized .ask-sheet-form { margin-top: auto; }
+    .ask-sheet.is-dragging { transition: none; }
+    .ask-sheet.is-dragging * { user-select: none; }
+    .ask-sheet-heading { display: flex; align-items: center; gap: 12px; }
+    .ask-sheet-actions { display: flex; align-items: center; gap: 8px; }
+    /* Header icon buttons (menu, new chat, close) have no container; hover only recolours the icon. */
+    .ask-sheet .ask-sheet-header .sheet-close,
+    .ask-sheet .chat-history-header .sheet-close { background: transparent; }
+    @media (hover: hover) and (pointer: fine) {
+      .ask-sheet .ask-sheet-header .sheet-close:hover,
+      .ask-sheet .chat-history-header .sheet-close:hover { background: transparent; }
+    }
+    /* New chat is only offered while a conversation is on screen. */
+    .ask-sheet:not(.chat-view) .ask-new-chat { display: none; }
+    .ask-sheet-title { margin: 0; }
+
+    /* ---------- Chat history: panel inside the Ask Mosey sheet, same size as the sheet; enters from the sheet's left edge, where the menu button sits ---------- */
+    .chat-history {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: var(--surface);
+      color: var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      opacity: 0;
+      transition:
+        transform var(--motion-duration-overlay) var(--motion-ease-drawer),
+        opacity var(--motion-duration-overlay) var(--motion-ease-out);
+    }
+    .chat-history[hidden] { display: none; }
+    .chat-history.is-visible { transform: none; opacity: 1; }
+    .chat-history-inner {
+      min-height: 0;
+      flex: 1;
+      padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-history-header { flex: 0 0 auto; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .chat-history-header .section-heading { margin: 0; }
+    .chat-history-body { min-height: 0; flex: 1; padding-top: 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+    .chat-history-body::-webkit-scrollbar { display: none; }
+    .chat-history-new {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--motion-duration-press) var(--motion-ease-out), background-color var(--motion-duration-press) ease;
+    }
+    .chat-history-new:active { transform: scale(.97); }
+    .chat-history-group-title { margin: 20px 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); }
+    .chat-history-list { margin: 0; padding: 0; list-style: none; }
+    .chat-history-row {
+      width: 100%;
+      min-height: 56px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 0;
+      border-bottom: 1px solid var(--border-soft);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+    .chat-history-list li:last-child .chat-history-row { border-bottom: 0; }
+    .chat-history-row-copy { min-width: 0; display: flex; flex-direction: column; }
+    .chat-history-row-title { font-weight: 600; color: var(--copy); }
+    .chat-history-row-meta { font-size: 12px; line-height: 16px; color: var(--muted); }
+    .chat-history-row svg { flex: 0 0 auto; color: var(--muted); }
+    .chat-history-row:active { background: var(--bg-subtle); }
+    @media (hover: hover) and (pointer: fine) {
+      .chat-history-new:hover { background: var(--primary-dark); }
+      .chat-history-row:hover { background: var(--bg-subtle); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chat-history { transform: none; transition: opacity var(--motion-duration-standard) var(--motion-ease-out); }
+      .chat-history-new:active { transform: none; }
+    }
+
+    :is(.ask-sheet,.policy-picker-sheet) .sheet-close {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    :is(.ask-sheet,.policy-picker-sheet) .sheet-close:active { transform: scale(.96); }
+
+    @media (hover: hover) and (pointer: fine) {
+      :is(.ask-sheet,.policy-picker-sheet) .sheet-close:hover { background: var(--primary-soft); color: var(--primary); }
+    }
+
+    .ask-sheet-conversation {
+      min-height: 0;
+      padding: 20px 2px 16px;
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .ask-sheet.chat-view .ask-sheet-conversation { display: flex; }
+
+    .ask-user-message {
+      max-width: 84%;
+      margin-left: auto;
+      padding: 10px 14px;
+      border-radius: 12px 12px 2px 12px;
+      background: var(--primary);
+      color: var(--surface);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .ask-user-row { position: relative; display: flex; flex-direction: column; align-items: flex-end; }
+    /* Long-press target: suppress text selection and the native callout so the menu is the only response. */
+    .ask-user-row .ask-user-message { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .ask-user-menu {
+      position: absolute;
+      z-index: 2;
+      top: calc(100% + 4px);
+      right: 0;
+      min-width: 148px;
+      padding: 4px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(17, 17, 17, .12);
+    }
+    .ask-user-menu[hidden] { display: none; }
+    .ask-user-menu-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--copy);
+      font: inherit;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ask-user-menu-item:active { background: var(--primary-soft); color: var(--primary); }
+    @media (hover: hover) and (pointer: fine) {
+      .ask-user-menu-item:hover { background: var(--primary-soft); color: var(--primary); }
+    }
+
+    .ask-ovie-response { display: block; }
+    .ask-response-body { min-width: 0; flex: 1; }
+    .ask-response-text { margin: 0; color: var(--copy); white-space: pre-line; }
+    .ask-response-heading { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+    .ask-response-heading[hidden], .ask-user-row[hidden] { display: none; }
+
+    .ask-answer-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .ask-answer-action,
+    .ask-composer-action {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .ask-answer-action { width: 32px; height: 32px; }
+    .ask-answer-action svg { width: 16px; height: 16px; }
+    .ask-answer-action:active,
+    .ask-composer-action:active { transform: scale(.96); }
+    .ask-answer-action[aria-pressed="true"][data-answer-action="helpful"] { color: var(--success); }
+    .ask-answer-action[aria-pressed="true"][data-answer-action="not-helpful"] { color: var(--danger); }
+    .ask-citations { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .ask-citations[hidden] { display: none; }
+    .ask-followups { margin-top: 16px; display: flex; flex-flow: row wrap; align-items: flex-start; gap: 8px; }
+    .ask-followups[hidden] { display: none; }
+    /* Follow-up suggestions: outlined chips (12px radius, same as the composer input) stacked vertically, each as wide as its content, no trailing icon. */
+    .ask-followup {
+      max-width: 100%;
+      min-height: 32px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--copy);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--motion-duration-press) var(--motion-ease-out), background-color var(--motion-duration-press) ease, border-color var(--motion-duration-press) ease;
+    }
+    .ask-followup:active { transform: scale(.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .ask-followup:hover { background: var(--primary-soft); border-color: var(--primary-soft); }
+    }
+    @media (prefers-reduced-motion: reduce) { .ask-followup:active { transform: none; } }
+    .ask-citation {
+      position: relative;
+      max-width: 100%;
+      min-height: 28px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--copy);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--motion-duration-press) var(--motion-ease-out), background-color var(--motion-duration-press) ease;
+    }
+    .ask-citation::before { content: ""; position: absolute; inset: -8px 0; }
+    .ask-citation svg { flex: 0 0 auto; color: var(--muted); }
+    .ask-citation:active { transform: scale(.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .ask-citation:hover { background: var(--primary-soft); }
+    }
+    @media (prefers-reduced-motion: reduce) { .ask-citation:active { transform: none; } }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ask-answer-action:hover { color: var(--primary); }
+      .ask-composer-action:hover { background: var(--primary-soft); color: var(--primary); }
+    }
+
+    .ask-sheet-form { width: 100%; margin: 8px auto 0; flex: 0 0 auto; }
+    .ask-sheet.chat-view .ask-sheet-form { margin-top: auto; }
+
+    .ask-ovie-disclaimer {
+      margin: 8px 8px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    .ask-sheet.keyboard-visible .ask-ovie-disclaimer,
+    .ask-sheet.show-android-keyboard-preview .ask-ovie-disclaimer { display: none; }
+
+    .ask-sheet-composer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ask-sheet-input-row {
+      min-height: 56px;
+      min-width: 0;
+      flex: 1;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .ask-sheet-input-row:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
+    }
+
+    .ask-sheet-input {
+      min-width: 0;
+      flex: 1;
+      padding: 8px 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      line-height: 20px;
+    }
+
+    .ask-sheet-input::placeholder { color: var(--muted); opacity: 1; }
+
+    .ask-policy-context {
+      min-height: 44px;
+      margin: 0 52px 8px 0;
+      padding: 6px 6px 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: var(--radius);
+      background: var(--primary-soft);
+      color: var(--copy);
+    }
+
+    .ask-policy-context[hidden] { display: none; }
+
+    .ask-policy-context-icon,
+    .ask-user-policy-icon {
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .ask-policy-context-copy {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ask-policy-context-name { font-weight: 600; color: var(--ink); }
+    .ask-policy-context-meta { color: var(--muted); font-size: 12px; line-height: 16px; }
+
+    .ask-policy-context-remove {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color var(--motion-duration-press) ease, color var(--motion-duration-press) ease, transform var(--motion-duration-press) var(--motion-ease-out);
+    }
+
+    .ask-policy-context-remove:active { transform: scale(.97); }
+
+    .ask-user-policy {
+      max-width: 84%;
+      margin-left: auto;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius);
+      background: var(--primary-soft);
+      color: var(--copy);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+    }
+
+    .ask-user-policy[hidden] { display: none; }
+
+    .ask-composer-action {
+      background: var(--bg-subtle);
+      color: var(--muted);
+    }
+
+    .ask-composer-action.attachment { color: var(--muted); }
+
+    .ask-composer-action:not(.attachment) {
+      background: var(--primary);
+      color: var(--surface);
+    }
+
+    .ask-composer-action.is-send { background: var(--primary); color: var(--surface); }
+    .ask-composer-action .composer-send-icon { display: none; }
+    .ask-composer-action.is-send .composer-mic-icon { display: none; }
+    .ask-composer-action.is-send .composer-send-icon { display: block; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ask-composer-action.is-send:hover { background: var(--primary-dark); color: var(--surface); }
+      .ask-policy-context-remove:hover { background: var(--surface); color: var(--primary); }
+    }
+
+    .policy-picker-sheet {
+      position: fixed;
+      z-index: calc(var(--z-sheet) + 1);
+      inset: 52px auto auto 50%;
+      width: min(100%, 480px);
+      height: calc(100dvh - 52px);
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 6px 16px rgba(17, 17, 17, .12);
+      transform: translate(-50%, 100%);
+      transition: transform var(--motion-duration-overlay) var(--motion-ease-drawer);
+    }
+
+    .policy-picker-sheet[open].is-visible { transform: translate(-50%, 0); }
+
+    .policy-picker-sheet::backdrop {
+      background: rgba(17, 24, 23, .58);
+      opacity: 0;
+      transition: opacity var(--motion-duration-overlay) var(--motion-ease-out);
+    }
+
+    .policy-picker-sheet.is-visible::backdrop { opacity: 1; }
+
+    .policy-picker-inner {
+      padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: none;
+    }
+
+    .policy-picker-search {
+      min-height: 44px;
+      margin: 8px 0 12px;
+      padding-left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .policy-picker-search:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 64, 98, .24);
+    }
+
+    .policy-picker-search input {
+      min-width: 0;
+      flex: 1;
+      padding: 10px 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .policy-picker-search input::placeholder { color: var(--muted); opacity: 1; }
+    .policy-picker-search input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; appearance: none; }
+    .policy-picker-search input::-ms-clear { display: none; width: 0; height: 0; }
+
+    .policy-search-clear {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .policy-search-clear[hidden] { display: none; }
+
+    .policy-picker-list {
+      min-height: 0;
+      margin: 0 -16px;
+      padding: 0;
+      overflow-y: auto;
+      list-style: none;
+      overscroll-behavior: contain;
+    }
+
+    .policy-picker-item { margin: 0; }
+    .policy-picker-item + .policy-picker-item { border-top: 1px solid var(--border-soft); }
+
+    .policy-picker-option {
+      width: 100%;
+      min-height: 64px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--motion-duration-press) ease, transform var(--motion-duration-press) var(--motion-ease-out);
+    }
+
+    .policy-picker-option:active { transform: scale(.97); }
+    .policy-picker-option[aria-pressed="true"] { background: var(--primary-soft); }
+
+    .policy-picker-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .policy-picker-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+    .policy-picker-name { color: var(--ink); font-weight: 600; }
+    .policy-picker-meta { color: var(--muted); }
+    .policy-picker-check { color: var(--primary); opacity: 0; }
+    .policy-picker-option[aria-pressed="true"] .policy-picker-check { opacity: 1; }
+
+    .policy-picker-empty {
+      margin: 0;
+      padding: 24px 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .policy-picker-empty[hidden] { display: none; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .policy-picker-option:hover { background: var(--bg-subtle); }
+      .policy-search-clear:hover { background: var(--primary-soft); color: var(--primary); }
+    }
+
+    .android-keyboard-preview {
+      display: none;
+      margin: 14px -16px -18px;
+      padding: 0 5px calc(7px + env(safe-area-inset-bottom));
+      background: #eef0f3;
+      color: #202124;
+      font-family: Roboto, system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .android-suggestions {
+      min-height: 38px;
+      margin-inline: -5px;
+      padding-inline: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      border-bottom: 1px solid #d5d8dc;
+      background: #f8f9fa;
+    }
+
+    .android-suggestion {
+      min-width: 0;
+      padding-inline: 8px;
+      overflow: hidden;
+      color: #3c4043;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .android-suggestion + .android-suggestion { border-left: 1px solid #dfe1e5; }
+
+    .keyboard-row {
+      display: grid;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .keyboard-row.ten { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .keyboard-row.nine { grid-template-columns: repeat(9, minmax(0, 1fr)); padding-inline: 14px; }
+    .keyboard-row.shift { grid-template-columns: 1.35fr repeat(7, minmax(0, 1fr)) 1.35fr; }
+    .keyboard-row.android-bottom { grid-template-columns: 1.25fr .7fr .7fr 3.4fr .7fr 1.25fr; }
+
+    .keyboard-key {
+      min-width: 0;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--surface);
+      box-shadow: 0 1px 1px rgba(60, 64, 67, .28);
+      white-space: nowrap;
+    }
+
+    .keyboard-key.utility {
+      background: #d8dce2;
+      color: #3c4043;
+      box-shadow: none;
+    }
+
+    .keyboard-key.space {
+      color: #5f6368;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .keyboard-key.send {
+      background: #d9c8d4;
+      color: var(--primary-dark);
+    }
+
+    .android-gesture-bar {
+      height: 30px;
+      position: relative;
+      display: grid;
+      place-items: end center;
+    }
+
+    .android-gesture-bar::before {
+      width: 108px;
+      height: 4px;
+      border-radius: 999px;
+      background: #4a4d50;
+      content: "";
+    }
+
+    .android-hide-keyboard {
+      position: absolute;
+      left: 2px;
+      bottom: -7px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #4a4d50;
+      cursor: pointer;
+    }
+
+    .android-hide-keyboard:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .android-hide-keyboard:hover { background: rgba(74, 77, 80, .08); }
+    }
+
+    .ask-sheet.is-visible.show-android-keyboard-preview .android-keyboard-preview { display: block; }
+
+    .ask-sheet.chat-view.show-android-keyboard-preview .android-keyboard-preview {
+      flex: 0 0 auto;
+      margin-top: 10px;
+    }
+
+    .ask-greeting {
+      padding: 20px 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .ask-greeting[hidden],
+    .ask-sheet.chat-view .ask-greeting { display: none; }
+    .ask-greeting-title { margin: 0; max-width: 300px; font-size: 18px; line-height: 24px; font-weight: 600; text-wrap: balance; }
+    .ask-greeting-copy { margin: -8px 0 0; max-width: 300px; color: var(--muted); text-wrap: balance; }
+    /* Suggestion cards: a horizontal row that bleeds to the sheet edges so the next card peeks in. */
+    .ask-greeting-chips {
+      width: calc(100% + 32px);
+      margin: 8px -16px 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-padding-inline: 16px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ask-greeting-chips::-webkit-scrollbar { display: none; }
+    .ask-greeting-chip {
+      flex: 0 0 auto;
+      width: 152px;
+      min-height: 56px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--motion-duration-press) var(--motion-ease-out), background-color var(--motion-duration-press) ease;
+    }
+    .ask-greeting-chip-title { color: var(--copy); font-weight: 600; }
+    .ask-greeting-chip-meta { color: var(--muted); font-size: 12px; line-height: 16px; }
+    .ask-greeting-chip:active { transform: scale(.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .ask-greeting-chip:hover { background: var(--primary-soft); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ask-greeting-chip:active { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ask-fab, .ask-fab::before, .sheet-close, .ask-answer-action, .ask-composer-action, .ask-policy-context-remove, .policy-picker-option { transition-duration: .01ms !important; }
+      .ask-fab:active, .sheet-close:active, .ask-answer-action:active, .ask-composer-action:active, .ask-policy-context-remove:active, .policy-picker-option:active { transform: none; }
+      .ask-sheet,
+      .policy-picker-sheet {
+        transform: translate(-50%, 0);
+        opacity: 0;
+        transition: opacity 120ms var(--motion-ease-out) !important;
+      }
+      .ask-sheet[open].is-visible,
+      .policy-picker-sheet[open].is-visible { opacity: 1; }
+      .ask-sheet::backdrop,
+      .policy-picker-sheet::backdrop { transition: opacity 120ms var(--motion-ease-out) !important; }
+    }
+
+    
+/* Keep the sheets inside the 390px Files artboard. */
+.ask-sheet, .policy-picker-sheet { width: min(100%, 390px); }
+.askhome-toast { width: min(calc(100% - 32px), 358px); }
+</style>
+<dialog class="ask-sheet" id="askOvieSheet" aria-labelledby="askOvieTitle">
+    <div class="ask-sheet-inner">
+      <div class="sheet-handle ask-sheet-handle" id="askSheetHandle" role="button" tabindex="0" aria-label="Resize chat window. Drag, or use the up and down arrow keys."></div>
+      <div class="ask-sheet-header">
+        <div class="ask-sheet-heading">
+          <button class="sheet-close" id="openChatHistory" type="button" aria-label="Chat history" aria-haspopup="dialog" aria-controls="chatHistory">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          </button>
+          <h2 class="section-heading ask-sheet-title" id="askOvieTitle">Ask Mosey</h2>
+        </div>
+        <div class="ask-sheet-actions">
+          <button class="sheet-close ask-new-chat" id="newChatHeader" type="button" aria-label="New chat" title="New chat">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M12 8v6"/><path d="M9 11h6"/></svg>
+          </button>
+          <button class="sheet-close" id="closeAskOvie" type="button" aria-label="Close Ask Mosey">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <section class="ask-greeting" id="askOvieGreeting" aria-labelledby="askGreetingTitle">
+        <h3 class="ask-greeting-title" id="askGreetingTitle">Hi Rishi, how can we help you?</h3>
+        <p class="ask-greeting-copy">Ask about the policies you have uploaded.</p>
+        <div class="ask-greeting-chips" role="group" aria-label="Suggested questions">
+          <button class="ask-greeting-chip" type="button" data-greeting-question="What does my policy cover?"><span class="ask-greeting-chip-title">What does my policy cover?</span><span class="ask-greeting-chip-meta">Coverage, limits and exclusions</span></button>
+          <button class="ask-greeting-chip" type="button" data-greeting-question="Where might I have gaps in my coverage?"><span class="ask-greeting-chip-title">Where might I have gaps?</span><span class="ask-greeting-chip-meta">Missing or unclear coverage</span></button>
+          <button class="ask-greeting-chip" type="button" data-greeting-question="When do my policies end?"><span class="ask-greeting-chip-title">When do my policies end?</span><span class="ask-greeting-chip-meta">Dates from your documents</span></button>
+        </div>
+      </section>
+      <div class="ask-sheet-conversation" id="askOvieConversation" aria-live="polite" hidden>
+        <div class="ask-user-policy" id="askOvieQuestionPolicy" hidden>
+          <svg class="ask-user-policy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span id="askOvieQuestionPolicyName"></span>
+        </div>
+        <div class="ask-user-row">
+          <div class="ask-user-message" id="askOvieQuestion" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-controls="askUserMenu"></div>
+          <div class="ask-user-menu" id="askUserMenu" role="menu" aria-label="Prompt options" hidden>
+            <button class="ask-user-menu-item" type="button" role="menuitem" data-user-menu-action="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy</button>
+            <button class="ask-user-menu-item" type="button" role="menuitem" data-user-menu-action="edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit</button>
+          </div>
+        </div>
+        <div class="ask-ovie-response">
+          <div class="ask-response-body">
+            <h3 class="ask-response-heading" id="askOvieAnswerHeading" hidden></h3>
+            <p class="ask-response-text" id="askOvieAnswer"></p>
+            <div class="ask-citations" id="askOvieCitations" role="group" aria-label="Sources" hidden></div>
+            <div class="ask-answer-actions" aria-label="Answer actions">
+              <button class="ask-answer-action" type="button" data-answer-action="copy" aria-label="Copy answer" title="Copy answer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+              <button class="ask-answer-action" type="button" data-answer-action="helpful" aria-label="Helpful answer" title="Helpful answer" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg></button>
+              <button class="ask-answer-action" type="button" data-answer-action="not-helpful" aria-label="Not helpful" title="Not helpful" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z"/></svg></button>
+            </div>
+            <div class="ask-followups" id="askOvieFollowups" role="group" aria-label="Follow-up questions" hidden></div>
+          </div>
+        </div>
+      </div>
+      <form class="ask-sheet-form" id="askOvieForm" novalidate>
+        <label class="visually-hidden" for="askOvieInput">Ask anything about your policies</label>
+        <div class="ask-policy-context" id="askPolicyContext" hidden>
+          <svg class="ask-policy-context-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span class="ask-policy-context-copy"><span class="ask-policy-context-name" id="askPolicyContextName"></span><span class="ask-policy-context-meta" id="askPolicyContextMeta"></span></span>
+          <button class="ask-policy-context-remove" id="removeAskPolicy" type="button" aria-label="Remove policy from chat" title="Remove policy from chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="ask-sheet-composer-row">
+          <div class="ask-sheet-input-row">
+            <button class="ask-composer-action attachment" id="askAttachmentButton" type="button" aria-label="Add a policy to this chat" aria-haspopup="dialog" aria-controls="askPolicyPicker" title="Add a policy to this chat"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+            <input class="ask-sheet-input" id="askOvieInput" name="question" type="text" inputmode="text" enterkeyhint="send" autocomplete="off" placeholder="Ask anything about your policies...">
+          </div>
+          <button class="ask-composer-action" id="askComposerAction" type="button" aria-label="Use voice input" title="Use voice input">
+            <svg class="composer-mic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+            <svg class="composer-send-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+      <p class="ask-ovie-disclaimer">Ovie provides policy summaries only and does not offer policy recommendations or insurance advice.</p>
+      <div class="android-keyboard-preview">
+        <div class="android-suggestions" aria-hidden="true"><span class="android-suggestion">your</span><span class="android-suggestion">coverage</span><span class="android-suggestion">policy</span></div>
+        <div class="keyboard-row ten" aria-hidden="true"><span class="keyboard-key">Q</span><span class="keyboard-key">W</span><span class="keyboard-key">E</span><span class="keyboard-key">R</span><span class="keyboard-key">T</span><span class="keyboard-key">Y</span><span class="keyboard-key">U</span><span class="keyboard-key">I</span><span class="keyboard-key">O</span><span class="keyboard-key">P</span></div>
+        <div class="keyboard-row nine" aria-hidden="true"><span class="keyboard-key">A</span><span class="keyboard-key">S</span><span class="keyboard-key">D</span><span class="keyboard-key">F</span><span class="keyboard-key">G</span><span class="keyboard-key">H</span><span class="keyboard-key">J</span><span class="keyboard-key">K</span><span class="keyboard-key">L</span></div>
+        <div class="keyboard-row shift" aria-hidden="true"><span class="keyboard-key utility"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/><path d="M12 9v12"/></svg></span><span class="keyboard-key">Z</span><span class="keyboard-key">X</span><span class="keyboard-key">C</span><span class="keyboard-key">V</span><span class="keyboard-key">B</span><span class="keyboard-key">N</span><span class="keyboard-key">M</span><span class="keyboard-key utility"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="m18 9-6 6"/><path d="m12 9 6 6"/></svg></span></div>
+        <div class="keyboard-row android-bottom" aria-hidden="true"><span class="keyboard-key utility">?123</span><span class="keyboard-key utility">,</span><span class="keyboard-key utility"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><span class="keyboard-key space">English (US)</span><span class="keyboard-key utility">.</span><span class="keyboard-key utility send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+        <div class="android-gesture-bar">
+          <button class="android-hide-keyboard" id="hidePreviewKeyboard" type="button" aria-label="Hide keyboard" title="Hide keyboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-history" id="chatHistory" role="dialog" aria-modal="true" aria-labelledby="chatHistoryTitle" hidden>
+      <div class="chat-history-inner">
+        <div class="chat-history-header">
+          <h2 class="section-heading" id="chatHistoryTitle">Chat history</h2>
+          <button class="sheet-close" id="closeChatHistory" type="button" aria-label="Close chat history">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="chat-history-body">
+          <button class="chat-history-new" id="newChat" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>New chat</span>
+          </button>
+          <div id="chatHistoryGroups"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="policy-picker-sheet" id="askPolicyPicker" aria-labelledby="askPolicyPickerTitle">
+    <div class="policy-picker-inner">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="ask-sheet-header">
+        <h2 class="section-heading" id="askPolicyPickerTitle">Add a policy</h2>
+        <button class="sheet-close" id="closeAskPolicyPicker" type="button" aria-label="Close policy list">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <label class="visually-hidden" for="askPolicySearch">Search policies</label>
+      <div class="policy-picker-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="askPolicySearch" type="search" autocomplete="off" placeholder="Search policies">
+        <button class="policy-search-clear" id="clearAskPolicySearch" type="button" aria-label="Clear policy search" title="Clear policy search" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <ul class="policy-picker-list" id="askPolicyList" aria-label="Policy folders">
+        <li class="policy-picker-item"><button class="policy-picker-option" type="button" data-policy-id="umbrella" data-policy-name="Citizens personal umbrella policy" data-policy-meta="Citizens Ins Co of the Midwest · •• 8389" aria-pressed="false"><span class="policy-picker-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="policy-picker-copy"><span class="policy-picker-name">Citizens personal umbrella policy</span><span class="policy-picker-meta">Citizens Ins Co of the Midwest · •• 8389</span></span><svg class="policy-picker-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg></button></li>
+        <li class="policy-picker-item"><button class="policy-picker-option" type="button" data-policy-id="auto" data-policy-name="Hanover personal auto policy" data-policy-meta="Hanover Insurance · •• 8340" aria-pressed="false"><span class="policy-picker-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="policy-picker-copy"><span class="policy-picker-name">Hanover personal auto policy</span><span class="policy-picker-meta">Hanover Insurance · •• 8340</span></span><svg class="policy-picker-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg></button></li>
+        <li class="policy-picker-item"><button class="policy-picker-option" type="button" data-policy-id="home" data-policy-name="Citizens homeowners policy" data-policy-meta="Citizens Insurance · •• 8341" aria-pressed="false"><span class="policy-picker-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="policy-picker-copy"><span class="policy-picker-name">Citizens homeowners policy</span><span class="policy-picker-meta">Citizens Insurance · •• 8341</span></span><svg class="policy-picker-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg></button></li>
+      </ul>
+      <p class="policy-picker-empty" id="askPolicyEmpty" hidden>No policies match your search.</p>
+    </div>
+  </dialog>
+
+<script id="ask-home-js">
+(() => {
+const askOvieFab = { focus: (options) => document.querySelector('.ask-fab')?.focus(options) };
+        const askOvieSheet = document.querySelector('#askOvieSheet');
+        const closeAskOvie = document.querySelector('#closeAskOvie');
+        const askOvieForm = document.querySelector('#askOvieForm');
+        const askOvieInput = document.querySelector('#askOvieInput');
+        const askComposerAction = document.querySelector('#askComposerAction');
+        const askOvieConversation = document.querySelector('#askOvieConversation');
+        const askOvieCitations = document.querySelector('#askOvieCitations');
+        const askOvieFollowups = document.querySelector('#askOvieFollowups');
+        const askOvieQuestion = document.querySelector('#askOvieQuestion');
+        const askOvieQuestionPolicy = document.querySelector('#askOvieQuestionPolicy');
+        const askOvieQuestionPolicyName = document.querySelector('#askOvieQuestionPolicyName');
+        const askOvieAnswer = document.querySelector('#askOvieAnswer');
+        const askAttachmentButton = document.querySelector('#askAttachmentButton');
+        const askPolicyContext = document.querySelector('#askPolicyContext');
+        const askPolicyContextName = document.querySelector('#askPolicyContextName');
+        const askPolicyContextMeta = document.querySelector('#askPolicyContextMeta');
+        const removeAskPolicy = document.querySelector('#removeAskPolicy');
+        const askPolicyPicker = document.querySelector('#askPolicyPicker');
+        const closeAskPolicyPickerButton = document.querySelector('#closeAskPolicyPicker');
+        const askPolicySearch = document.querySelector('#askPolicySearch');
+        const clearAskPolicySearch = document.querySelector('#clearAskPolicySearch');
+        const askPolicyOptions = Array.from(document.querySelectorAll('.policy-picker-option'));
+        const askPolicyEmpty = document.querySelector('#askPolicyEmpty');
+        const hidePreviewKeyboard = document.querySelector('#hidePreviewKeyboard');
+        const answerActions = Array.from(document.querySelectorAll('[data-answer-action]'));
+        const toast = document.querySelector('#askhomeToast');
+        const visualViewport = window.visualViewport;
+        let toastTimer;
+        let sheetCloseTimer;
+        let policyPickerCloseTimer;
+        let sheetExpandAnimation;
+        let askSheetLayoutHeight = window.innerHeight;
+        let selectedAskPolicy = null;
+
+        function showToast(message) {
+          toast.textContent = message;
+          toast.classList.add('show');
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        async function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try { await navigator.clipboard.writeText(text); return; } catch {}
+          }
+          const activeElement = document.activeElement;
+          const copyArea = document.createElement('textarea');
+          copyArea.value = text;
+          copyArea.setAttribute('readonly', '');
+          copyArea.style.position = 'fixed';
+          copyArea.style.opacity = '0';
+          document.body.appendChild(copyArea);
+          copyArea.select();
+          const copied = document.execCommand('copy');
+          copyArea.remove();
+          activeElement?.focus({ preventScroll: true });
+          if (!copied) throw new Error('Copy failed');
+        }
+
+        function syncAskSheetToViewport() {
+          if (!askOvieSheet.open || document.activeElement !== askOvieInput || !visualViewport) {
+            askOvieSheet.classList.remove('keyboard-visible');
+            askSheetLayoutHeight = window.innerHeight;
+            document.documentElement.style.setProperty('--keyboard-inset', '0px');
+            document.documentElement.style.setProperty('--visual-viewport-height', '100dvh');
+            document.documentElement.style.setProperty('--visual-viewport-top', '0px');
+            return;
+          }
+          const visualViewportBottom = visualViewport.offsetTop + visualViewport.height;
+          const layoutViewportResized = window.innerHeight < askSheetLayoutHeight - 80;
+          const keyboardInset = layoutViewportResized ? 0 : Math.max(0, askSheetLayoutHeight - visualViewportBottom);
+          const keyboardVisible = layoutViewportResized || keyboardInset > 80 || visualViewport.height < askSheetLayoutHeight - 80;
+          askOvieSheet.classList.toggle('keyboard-visible', keyboardVisible);
+          document.documentElement.style.setProperty('--keyboard-inset', `${keyboardInset}px`);
+          document.documentElement.style.setProperty('--visual-viewport-height', `${visualViewport.height}px`);
+          document.documentElement.style.setProperty('--visual-viewport-top', `${visualViewport.offsetTop}px`);
+        }
+
+        if (visualViewport) {
+          visualViewport.addEventListener('resize', syncAskSheetToViewport);
+          visualViewport.addEventListener('scroll', syncAskSheetToViewport);
+        }
+
+        hidePreviewKeyboard.addEventListener('click', () => {
+          askOvieInput.blur();
+          askOvieSheet.classList.remove('show-android-keyboard-preview', 'keyboard-visible');
+          syncAskSheetToViewport();
+        });
+
+        askOvieInput.addEventListener('focus', () => {
+          if (!window.matchMedia('(pointer: coarse)').matches) {
+            askOvieSheet.classList.add('show-android-keyboard-preview');
+          }
+          syncAskSheetToViewport();
+        });
+
+        // Greeting suggestion cards: ask immediately on tap.
+        const askOvieGreeting = document.querySelector('#askOvieGreeting');
+        askOvieGreeting.querySelectorAll('[data-greeting-question]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            askOvieInput.value = chip.dataset.greetingQuestion;
+            syncComposerAction();
+            askOvieForm.requestSubmit();
+          });
+        });
+
+        // Chat history: sample past chats.
+        const chatHistory = document.querySelector('#chatHistory');
+        const openChatHistoryButton = document.querySelector('#openChatHistory');
+        const chatHistoryGroups = document.querySelector('#chatHistoryGroups');
+        const askSheetInner = askOvieSheet.querySelector('.ask-sheet-inner');
+        let chatHistoryTimer;
+        const pastChats = [
+          { group: 'Today', questions: ['When do my policies end?'] },
+          { group: 'Yesterday', questions: ['Where might I have gaps in my coverage?', 'What is my deductible?'] },
+          { group: 'Previous 7 days', questions: ['Do any of my policies overlap?', 'What does my policy cover?'] }
+        ];
+
+        function renderChatHistory() {
+          chatHistoryGroups.replaceChildren(...pastChats.map((entry, index) => {
+            const section = document.createElement('section');
+            section.setAttribute('aria-labelledby', 'chatHistoryGroup' + index);
+            const title = document.createElement('h3');
+            title.className = 'chat-history-group-title';
+            title.id = 'chatHistoryGroup' + index;
+            title.textContent = entry.group;
+            const list = document.createElement('ul');
+            list.className = 'chat-history-list';
+            entry.questions.forEach((question) => {
+              const item = document.createElement('li');
+              const row = document.createElement('button');
+              row.type = 'button';
+              row.className = 'chat-history-row';
+              row.innerHTML = '<span class="chat-history-row-copy"><span class="chat-history-row-title"></span><span class="chat-history-row-meta"></span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+              row.querySelector('.chat-history-row-title').textContent = question;
+              row.querySelector('.chat-history-row-meta').textContent = citationsFor(question)[0].split(' · ')[0];
+              row.addEventListener('click', () => closeChatHistory(false, () => {
+                resetChat();
+                askOvieInput.value = question;
+                syncComposerAction();
+                askOvieForm.requestSubmit();
+              }));
+              item.append(row);
+              list.append(item);
+            });
+            section.append(title, list);
+            return section;
+          }));
+        }
+
+        function resetChat() {
+          sheetExpandAnimation?.cancel();
+          askOvieSheet.classList.remove('chat-view');
+          askOvieConversation.hidden = true;
+          askOvieInput.value = '';
+          clearAskPolicySelection();
+          syncComposerAction(false);
+          syncAskSheetToViewport();
+        }
+
+        function openChatHistory() {
+          window.clearTimeout(chatHistoryTimer);
+          renderChatHistory();
+          chatHistory.classList.remove('is-visible');
+          chatHistory.hidden = false;
+          askSheetInner.inert = true;
+          document.querySelector('#closeChatHistory').focus({ preventScroll: true });
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => chatHistory.classList.add('is-visible'));
+          });
+        }
+
+        function closeChatHistory(returnFocus = true, then) {
+          if (chatHistory.hidden) return;
+          chatHistory.classList.remove('is-visible');
+          window.clearTimeout(chatHistoryTimer);
+          const durations = window.getComputedStyle(chatHistory).transitionDuration.split(',').map((value) => {
+            const duration = Number.parseFloat(value);
+            return value.trim().endsWith('ms') ? duration : duration * 1000;
+          });
+          chatHistoryTimer = window.setTimeout(() => {
+            chatHistory.hidden = true;
+            askSheetInner.inert = false;
+            if (returnFocus) openChatHistoryButton.focus({ preventScroll: true });
+            if (then) then();
+          }, Math.max(0, ...durations) + 34);
+        }
+
+        openChatHistoryButton.addEventListener('click', openChatHistory);
+        document.querySelector('#closeChatHistory').addEventListener('click', () => closeChatHistory());
+        document.querySelector('#newChat').addEventListener('click', () => closeChatHistory(false, () => {
+          resetChat();
+          askOvieInput.focus({ preventScroll: true });
+        }));
+        document.querySelector('#newChatHeader').addEventListener('click', () => {
+          resetChat();
+          askOvieInput.focus({ preventScroll: true });
+        });
+        chatHistory.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          closeChatHistory();
+        });
+
+        // Resizable sheet.
+        const askSheetHandle = document.querySelector('#askSheetHandle');
+        const SHEET_TOP_GAP = 52;
+
+        function askSheetSnaps() {
+          const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+          const tall = Math.round(viewportHeight - SHEET_TOP_GAP);
+          const medium = Math.min(askOvieSheet.classList.contains('show-android-keyboard-preview') ? 640 : 560, tall);
+          const small = Math.min(300, medium);
+          return Array.from(new Set([small, medium, tall]));
+        }
+
+        function setAskSheetHeight(height) {
+          askOvieSheet.classList.add('is-resized');
+          askOvieSheet.style.setProperty('--ask-sheet-height', Math.round(height) + 'px');
+        }
+
+        function resetAskSheetSize() {
+          askOvieSheet.classList.remove('is-resized', 'is-dragging');
+          askOvieSheet.style.removeProperty('--ask-sheet-height');
+          askOvieSheet.style.removeProperty('transform');
+        }
+
+        let sheetDrag = null;
+
+        askSheetHandle.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0) return;
+          sheetExpandAnimation?.cancel();
+          const startHeight = askOvieSheet.getBoundingClientRect().height;
+          sheetDrag = { id: event.pointerId, startY: event.clientY, startHeight, snaps: askSheetSnaps(), samples: [{ y: event.clientY, t: event.timeStamp }], height: startHeight, over: 0 };
+          setAskSheetHeight(startHeight);
+          askOvieSheet.classList.add('is-dragging');
+          askSheetHandle.setPointerCapture(event.pointerId);
+        });
+
+        askSheetHandle.addEventListener('pointermove', (event) => {
+          if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+          const { snaps } = sheetDrag;
+          const raw = sheetDrag.startHeight + (sheetDrag.startY - event.clientY);
+          const min = snaps[0];
+          const max = snaps[snaps.length - 1];
+          sheetDrag.height = Math.min(max, Math.max(min, raw));
+          sheetDrag.over = Math.max(0, min - raw);
+          setAskSheetHeight(sheetDrag.height);
+          askOvieSheet.style.transform = sheetDrag.over ? 'translate(-50%, ' + Math.round(sheetDrag.over) + 'px)' : '';
+          sheetDrag.samples.push({ y: event.clientY, t: event.timeStamp });
+          if (sheetDrag.samples.length > 6) sheetDrag.samples.shift();
+          syncAskSheetToViewport();
+        });
+
+        function endSheetDrag(event) {
+          if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+          const { snaps, height, over, samples } = sheetDrag;
+          sheetDrag = null;
+          const first = samples[0];
+          const last = samples[samples.length - 1];
+          const velocity = last.t > first.t ? (last.y - first.y) / (last.t - first.t) : 0;
+          askOvieSheet.classList.remove('is-dragging');
+          askOvieSheet.style.removeProperty('transform');
+          if (over > 80 || (velocity > 0.8 && height <= snaps[0] + 24)) {
+            closeAskSheet();
+            return;
+          }
+          const projected = height - velocity * 180;
+          const target = snaps.reduce((best, snap) => (Math.abs(snap - projected) < Math.abs(best - projected) ? snap : best), snaps[0]);
+          setAskSheetHeight(target);
+        }
+
+        askSheetHandle.addEventListener('pointerup', endSheetDrag);
+        askSheetHandle.addEventListener('pointercancel', endSheetDrag);
+
+        askSheetHandle.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+          event.preventDefault();
+          const snaps = askSheetSnaps();
+          const current = askOvieSheet.getBoundingClientRect().height;
+          const index = snaps.reduce((best, snap, i) => (Math.abs(snap - current) < Math.abs(snaps[best] - current) ? i : best), 0);
+          const next = Math.min(snaps.length - 1, Math.max(0, index + (event.key === 'ArrowUp' ? 1 : -1)));
+          setAskSheetHeight(snaps[next]);
+        });
+
+        function openAskSheet() {
+          resetAskSheetSize();
+          window.clearTimeout(sheetCloseTimer);
+          const showPreviewKeyboard = !window.matchMedia('(pointer: coarse)').matches;
+          askOvieSheet.classList.toggle('show-android-keyboard-preview', showPreviewKeyboard);
+          askOvieSheet.classList.remove('chat-view');
+          askOvieConversation.hidden = true;
+          clearAskPolicySelection();
+          askOvieQuestionPolicy.hidden = true;
+          askPolicySearch.value = '';
+          filterAskPolicies();
+          syncComposerAction();
+          askOvieSheet.classList.remove('is-visible');
+          askOvieSheet.showModal();
+          document.body.classList.add('sheet-open');
+          askSheetLayoutHeight = window.innerHeight;
+          askOvieInput.focus({ preventScroll: true });
+          syncAskSheetToViewport();
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              syncAskSheetToViewport();
+              askOvieSheet.classList.add('is-visible');
+            });
+          });
+        }
+
+        // Opened from an insight card chevron: seed the chat with the insight's title and
+        // explanation already in view, then show follow-up suggestions for that topic.
+        window.openAskOvieInsight = function (insight) {
+          if (!insight) return;
+          openAskSheet();
+          const topic = insight.topic || insight.title || '';
+          window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+            presentExchange(insight.title || topic, insight.explanation || "", topic, true);
+          }));
+        };
+
+        function sheetTransitionDuration() {
+          const styles = window.getComputedStyle(askOvieSheet);
+          const durations = styles.transitionDuration.split(',').map((value) => {
+            const duration = Number.parseFloat(value);
+            return value.trim().endsWith('ms') ? duration : duration * 1000;
+          });
+          return Math.max(0, ...durations);
+        }
+
+        function closeAskSheet(returnFocus = true) {
+          if (!askOvieSheet.open) return;
+          sheetExpandAnimation?.cancel();
+          askOvieSheet.classList.remove('is-visible');
+          window.clearTimeout(sheetCloseTimer);
+          sheetCloseTimer = window.setTimeout(() => {
+            askOvieSheet.close();
+            chatHistory.hidden = true;
+            chatHistory.classList.remove('is-visible');
+            askSheetInner.inert = false;
+            resetAskSheetSize();
+            askOvieSheet.classList.remove('chat-view');
+            askOvieConversation.hidden = true;
+            document.body.classList.remove('sheet-open');
+            syncAskSheetToViewport();
+            if (returnFocus) askOvieFab.focus({ preventScroll: true });
+          }, sheetTransitionDuration() + 34);
+        }
+
+        document.addEventListener('click', (event) => { if (event.target.closest('.ask-fab')) openAskSheet(); });
+        window.openAskOvie = openAskSheet;
+        closeAskOvie.addEventListener('click', () => closeAskSheet());
+        askOvieSheet.addEventListener('cancel', (event) => {
+          event.preventDefault();
+          if (!chatHistory.hidden) { closeChatHistory(); return; }
+          closeAskSheet();
+        });
+        askOvieSheet.addEventListener('pointerdown', (event) => {
+          const bounds = askOvieSheet.getBoundingClientRect();
+          const outsideSheet = event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
+          if (outsideSheet) closeAskSheet();
+        });
+        askOvieInput.addEventListener('input', () => {
+          const hasQuestion = askOvieInput.value.trim().length > 0;
+          syncComposerAction(hasQuestion);
+        });
+        askOvieInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
+        });
+
+        function policyPickerTransitionDuration() {
+          const styles = window.getComputedStyle(askPolicyPicker);
+          const durations = styles.transitionDuration.split(',').map((value) => {
+            const duration = Number.parseFloat(value);
+            return value.trim().endsWith('ms') ? duration : duration * 1000;
+          });
+          return Math.max(0, ...durations);
+        }
+
+        function filterAskPolicies() {
+          const query = askPolicySearch.value.trim().toLocaleLowerCase();
+          let visibleCount = 0;
+          askPolicyOptions.forEach((button) => {
+            const searchableText = `${button.dataset.policyName} ${button.dataset.policyMeta}`.toLocaleLowerCase();
+            const matches = !query || searchableText.includes(query);
+            button.closest('.policy-picker-item').hidden = !matches;
+            if (matches) visibleCount += 1;
+          });
+          clearAskPolicySearch.hidden = query.length === 0;
+          askPolicyEmpty.hidden = visibleCount !== 0;
+        }
+
+        function renderAskPolicySelection() {
+          askPolicyContext.hidden = !selectedAskPolicy;
+          askPolicyContextName.textContent = selectedAskPolicy?.name || '';
+          askPolicyContextMeta.textContent = selectedAskPolicy?.meta || '';
+          askPolicyOptions.forEach((button) => {
+            button.setAttribute('aria-pressed', String(button.dataset.policyId === selectedAskPolicy?.id));
+          });
+        }
+
+        function clearAskPolicySelection(returnFocus = false) {
+          selectedAskPolicy = null;
+          renderAskPolicySelection();
+          if (returnFocus) askOvieInput.focus({ preventScroll: true });
+        }
+
+        function openAskPolicyPicker() {
+          window.clearTimeout(policyPickerCloseTimer);
+          askOvieInput.blur();
+          askOvieSheet.classList.remove('show-android-keyboard-preview', 'keyboard-visible');
+          syncAskSheetToViewport();
+          askPolicySearch.value = '';
+          filterAskPolicies();
+          askPolicyPicker.classList.remove('is-visible');
+          askPolicyPicker.showModal();
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              askPolicyPicker.classList.add('is-visible');
+              askPolicySearch.focus({ preventScroll: true });
+            });
+          });
+        }
+
+        function closeAskPolicyPicker(returnFocus = true) {
+          if (!askPolicyPicker.open) return;
+          askPolicyPicker.classList.remove('is-visible');
+          window.clearTimeout(policyPickerCloseTimer);
+          policyPickerCloseTimer = window.setTimeout(() => {
+            askPolicyPicker.close();
+            if (returnFocus) askOvieInput.focus({ preventScroll: true });
+          }, policyPickerTransitionDuration() + 34);
+        }
+
+        askAttachmentButton.addEventListener('click', openAskPolicyPicker);
+        closeAskPolicyPickerButton.addEventListener('click', () => closeAskPolicyPicker());
+        askPolicyPicker.addEventListener('cancel', (event) => {
+          event.preventDefault();
+          closeAskPolicyPicker();
+        });
+        askPolicyPicker.addEventListener('pointerdown', (event) => {
+          const bounds = askPolicyPicker.getBoundingClientRect();
+          const outsideSheet = event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
+          if (outsideSheet) closeAskPolicyPicker();
+        });
+        askPolicySearch.addEventListener('input', filterAskPolicies);
+        clearAskPolicySearch.addEventListener('click', () => {
+          askPolicySearch.value = '';
+          filterAskPolicies();
+          askPolicySearch.focus({ preventScroll: true });
+        });
+        askPolicyOptions.forEach((button) => {
+          button.addEventListener('click', () => {
+            selectedAskPolicy = { id: button.dataset.policyId, name: button.dataset.policyName, meta: button.dataset.policyMeta };
+            renderAskPolicySelection();
+            closeAskPolicyPicker();
+          });
+        });
+        removeAskPolicy.addEventListener('click', () => clearAskPolicySelection(true));
+
+        function syncComposerAction(hasQuestion = askOvieInput.value.trim().length > 0) {
+          askComposerAction.classList.toggle('is-send', hasQuestion);
+          askComposerAction.setAttribute('aria-label', hasQuestion ? 'Send question' : 'Use voice input');
+          askComposerAction.title = hasQuestion ? 'Send question' : 'Use voice input';
+        }
+
+        askComposerAction.addEventListener('click', () => {
+          if (askComposerAction.classList.contains('is-send')) {
+            askOvieForm.requestSubmit();
+            return;
+          }
+          showToast('Voice input is not available in this prototype');
+          askOvieInput.focus({ preventScroll: true });
+        });
+
+        function answerFor(question) {
+          if (/duplicate|overlap|same coverage/i.test(question)) {
+            return 'Your uploaded documents suggest possible overlapping protection between Austin home and Downtown apartment.\n\nOpen the related policy details to compare the covered property and limits.';
+          }
+          if (/underlying|umbrella/i.test(question)) {
+            return 'The schedule of underlying insurance wasn’t found in the pages analyzed for your Chubb umbrella policy, so the required underlying limits aren’t established.\n\nUpload the umbrella declarations page so Ovie can confirm the required limits.';
+          }
+          if (/minimum|liability|state required|state minimum/i.test(question)) {
+            return 'The uploaded documents don’t establish that your 2018 Toyota Camry meets Texas minimum auto liability limits.\n\nUpload the current declarations page so Ovie can confirm the liability limits.';
+          }
+          if (/expir|end|renew|date/i.test(question)) {
+            return 'Your Austin home policy ends Sep 12, 2026. No newer policy document is currently uploaded.\n\nReview the policy document before the term ends to confirm renewal details.';
+          }
+          if (/deductible/i.test(question)) {
+            return 'I can compare the deductibles established in your uploaded policy documents. Open a source detail before relying on a value for a coverage decision.';
+          }
+          return `I found information in your uploaded policy documents related to “${question}.”\n\nI can help compare coverage, policy dates, deductibles, and possible overlaps. Open a source detail to review the policy wording.`;
+        }
+
+        function citationsFor(question) {
+          if (/duplicate|overlap|same coverage/i.test(question)) return ['Travelers home policy · p. 2', 'Lemonade renters policy · p. 1'];
+          if (/underlying|umbrella/i.test(question)) return ['Chubb umbrella policy · p. 2'];
+          if (/minimum|liability|state required|state minimum/i.test(question)) return ['State Farm auto declarations · p. 1'];
+          if (/expir|end|renew|date/i.test(question)) return ['Travelers home policy · p. 1'];
+          if (/deductible/i.test(question)) return ['State Farm auto declarations · p. 2'];
+          return ['Travelers home policy · p. 3', 'Chubb umbrella policy · p. 2'];
+        }
+
+        function followupsFor(question) {
+          let list;
+          if (/duplicate|overlap|same coverage/i.test(question)) list = ['Which coverage overlaps between the two?', 'Which policy has the higher limits?', 'When does each policy end?'];
+          else if (/underlying|umbrella/i.test(question)) list = ['What happens if my underlying limits are too low?', 'Which policies sit under my umbrella?', 'How much umbrella coverage do I have?'];
+          else if (/minimum|liability|state required|state minimum/i.test(question)) list = ['What are the Texas minimum limits?', 'What liability limits do I have?', 'Where might I have gaps in my coverage?'];
+          else if (/expir|end|renew|date/i.test(question)) list = ['Which policy ends first?', 'What is my deductible?', 'Do any of my policies overlap?'];
+          else if (/gap/i.test(question)) list = ['Where might I have gaps in my coverage?', 'What does my policy not cover?', 'Do any of my policies overlap?'];
+          else if (/deductible/i.test(question)) list = ['What does my policy cover?', 'Where might I have gaps in my coverage?', 'When do my policies end?'];
+          else list = ['What is my deductible?', 'Where might I have gaps in my coverage?', 'When do my policies end?'];
+          return list.filter((item) => item.toLowerCase() !== question.trim().toLowerCase()).slice(0, 3);
+        }
+
+        function renderFollowups(question) {
+          askOvieFollowups.replaceChildren(...followupsFor(question).map((text) => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'ask-followup';
+            row.textContent = text;
+            row.addEventListener('click', () => {
+              askOvieInput.value = text;
+              syncComposerAction();
+              askOvieForm.requestSubmit();
+            });
+            return row;
+          }));
+          askOvieFollowups.hidden = false;
+        }
+
+        function renderCitations(question) {
+          askOvieCitations.replaceChildren(...citationsFor(question).map((label) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'ask-citation';
+            chip.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>';
+            chip.append(label);
+            chip.addEventListener('click', () => showToast('Opening ' + label));
+            return chip;
+          }));
+          askOvieCitations.hidden = false;
+        }
+
+        function expandAskSheet(fromTop) {
+          sheetExpandAnimation?.cancel();
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const expandedTop = askOvieSheet.getBoundingClientRect().top;
+          const revealInset = Math.max(0, Math.round(fromTop - expandedTop));
+          const motionStyles = window.getComputedStyle(document.documentElement);
+          const duration = 260;
+          const easing = motionStyles.getPropertyValue('--motion-ease-drawer').trim() || 'cubic-bezier(.32, .72, 0, 1)';
+          sheetExpandAnimation = askOvieSheet.animate([
+            { clipPath: `inset(${revealInset}px 0 0 0 round 12px)` },
+            { clipPath: 'inset(0 0 0 0 round 12px)' }
+          ], { duration, easing, fill: 'both' });
+          sheetExpandAnimation.finished.then(() => sheetExpandAnimation?.cancel()).catch(() => {});
+        }
+
+        // Shared presenter: puts a prompt + answer into the chat and renders citations and follow-ups.
+        function presentExchange(promptText, answerText, topic, asHeading = false) {
+          const answerHeading = document.querySelector("#askOvieAnswerHeading");
+          const userRow = document.querySelector(".ask-user-row");
+          answerHeading.hidden = !asHeading;
+          answerHeading.textContent = asHeading ? promptText : "";
+          userRow.hidden = asHeading;
+          const compactTop = askOvieSheet.getBoundingClientRect().top;
+          askOvieQuestion.textContent = promptText;
+          setUserMenuOpen(false);
+          askOvieQuestionPolicy.hidden = !selectedAskPolicy;
+          askOvieQuestionPolicyName.textContent = selectedAskPolicy ? `${selectedAskPolicy.name} · ${selectedAskPolicy.meta}` : '';
+          askOvieAnswer.textContent = answerText;
+          renderCitations(topic);
+          renderFollowups(topic);
+          askOvieConversation.hidden = false;
+          askOvieSheet.classList.add('chat-view');
+          expandAskSheet(compactTop);
+          answerActions.forEach((button) => {
+            if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', 'false');
+          });
+          askOvieInput.value = '';
+          clearAskPolicySelection();
+          syncComposerAction(false);
+          syncAskSheetToViewport();
+          askOvieInput.blur();
+          askOvieSheet.classList.remove('show-android-keyboard-preview', 'keyboard-visible');
+          syncAskSheetToViewport();
+          window.requestAnimationFrame(() => {
+            askOvieConversation.scrollTop = askOvieConversation.scrollHeight;
+          });
+        }
+
+        askOvieForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const question = askOvieInput.value.trim();
+          if (!question) return;
+          presentExchange(question, answerFor(question), question);
+        });
+
+        // Sent-prompt menu: Copy / Edit.
+        const askUserMenu = document.querySelector('#askUserMenu');
+        const LONG_PRESS_MS = 450;
+        const LONG_PRESS_SLOP = 8;
+        let longPressTimer = 0;
+        let longPressOrigin = null;
+        let suppressMenuDismissUntil = 0;
+
+        function setUserMenuOpen(open) {
+          askUserMenu.hidden = !open;
+          askOvieQuestion.setAttribute('aria-expanded', String(open));
+        }
+
+        function openUserMenu() {
+          setUserMenuOpen(true);
+          suppressMenuDismissUntil = performance.now() + 400;
+          askUserMenu.querySelector('[role="menuitem"]').focus({ preventScroll: true });
+        }
+
+        function cancelLongPress() {
+          window.clearTimeout(longPressTimer);
+          longPressOrigin = null;
+        }
+
+        askOvieQuestion.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          longPressOrigin = { x: event.clientX, y: event.clientY };
+          window.clearTimeout(longPressTimer);
+          longPressTimer = window.setTimeout(() => {
+            longPressOrigin = null;
+            openUserMenu();
+          }, LONG_PRESS_MS);
+        });
+        askOvieQuestion.addEventListener('pointermove', (event) => {
+          if (longPressOrigin && Math.hypot(event.clientX - longPressOrigin.x, event.clientY - longPressOrigin.y) > LONG_PRESS_SLOP) cancelLongPress();
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => askOvieQuestion.addEventListener(type, cancelLongPress));
+        askOvieQuestion.addEventListener('contextmenu', (event) => {
+          event.preventDefault();
+          cancelLongPress();
+          openUserMenu();
+        });
+
+        document.addEventListener('click', (event) => {
+          if (askUserMenu.hidden || askUserMenu.contains(event.target) || performance.now() < suppressMenuDismissUntil) return;
+          setUserMenuOpen(false);
+        });
+
+        askUserMenu.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            event.stopPropagation();
+            setUserMenuOpen(false);
+            askOvieQuestion.focus({ preventScroll: true });
+          }
+        });
+
+        askUserMenu.querySelectorAll('[data-user-menu-action]').forEach((item) => {
+          item.addEventListener('click', async () => {
+            const prompt = askOvieQuestion.textContent;
+            setUserMenuOpen(false);
+            if (item.dataset.userMenuAction === 'copy') {
+              try { await copyText(prompt); showToast('Prompt copied'); }
+              catch { showToast('Copy is unavailable in this browser'); }
+            } else {
+              askOvieInput.value = prompt;
+              syncComposerAction();
+              askOvieInput.focus({ preventScroll: true });
+              askOvieInput.setSelectionRange(prompt.length, prompt.length);
+              if (!window.matchMedia('(pointer: coarse)').matches) askOvieSheet.classList.add('show-android-keyboard-preview');
+              syncAskSheetToViewport();
+            }
+          });
+        });
+
+        answerActions.forEach((button) => {
+          button.addEventListener('click', async () => {
+            const action = button.dataset.answerAction;
+            if (action === 'copy') {
+              try { await copyText(askOvieAnswer.textContent); showToast('Answer copied'); }
+              catch { showToast('Copy is unavailable in this browser'); }
+            } else if (action === 'helpful' || action === 'not-helpful') {
+              answerActions.filter((item) => item.dataset.answerAction === 'helpful' || item.dataset.answerAction === 'not-helpful').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+              showToast(action === 'helpful' ? 'Thanks for the feedback' : 'Feedback recorded');
+            }
+          });
+        });
+      
+})();
+</script>
 
 <script>
 (function(){
@@ -274,7 +2140,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   var POL = {
     auto:{n:'Personal auto policy'}, umb:{n:'Personal umbrella'}, club:{n:'Auto club membership'}, term2:{n:'Spouse term life policy'}, dp3:{n:'DP-3 dwelling policy'}, moto:{n:'Motorcycle policy'},
     ho:{n:'HO-3 homeowners policy'}, bop:{n:"Business owner's policy"}, emp:{n:'Employer benefits plan'},
-    term:{n:'Term life policy'}, pet:{n:'Pet insurance policy'}
+    term:{n:'Term life policy'}, pet:{n:'Pet insurance policy'}, std:{n:'Short-term disability policy'}, flood:{n:'Flood insurance policy'}
   };
   var ASSETS = [
     {id:'you',name:'You',d:'Jordan Rivera',icon:'i-user',group:'people',meta:[['Status','Policyholder'],['Employer plan','Member']],
@@ -282,6 +2148,10 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
           {sev:'Low',kind:'Not included',text:'No policy in your documents includes long-term care.',q:'gap',p:['emp']}],
       cov:[{n:'Medical',v:'$1,500',t:'Deductible',s:'in',p:['emp']},{n:'Group life',v:'$85,000',t:'1× salary',s:'in',p:['emp']},{n:'Term life',v:'$500,000',t:'Death benefit',s:'in',p:['term']},
            {n:'Personal liability',v:'$300,000',t:'Liability limit',s:'in',p:['ho']},{n:'Short-term disability',v:'Not included',s:'no',p:[]},{n:'Long-term care',v:'Not included',s:'no',p:[]}]},
+    // Possible duplicate of 'you': the same person written as "Surname, First Middle" on a newly uploaded policy.
+    // Kept as its own asset until the user confirms (see MATCH below).
+    {id:'you2',name:'You',d:'Rivera, Jordan Michael',icon:'i-user',group:'people',recent:true,meta:[['Status','Policyholder']],wp:[],
+      cov:[{n:'Short-term disability',v:'$2,400 / month',t:'Monthly benefit',s:'in',p:['std']}]},
     {id:'spouse',name:'Your spouse',d:'Alex Rivera',icon:'i-user',group:'people',meta:[['Employer plan','Member']],
       wp:[{sev:'Moderate',kind:'Not included',text:'No policy in your documents includes disability income for your spouse.',q:'gap',p:['emp']}],
       cov:[{n:'Medical',v:'$1,500',t:'Deductible',s:'in',p:['emp']},{n:'Term life',v:'$250,000',t:'Death benefit',s:'in',p:['term2']},
@@ -297,6 +2167,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
            {n:'Loss of use · D',v:'$84,000',t:'Coverage limit',s:'in',p:['ho']},{n:'Wind / hail deductible',v:'$8,400',t:'2% of Coverage A · Deductible',s:'in',p:['ho']},
            {n:'Flood',v:'Excluded',t:'Water exclusion',s:'ex',p:['ho']},{n:'Water back-up',v:'Excluded',t:'Water exclusion',s:'ex',p:['ho']},
            {n:'Earth movement',v:'Excluded',t:'Earth movement exclusion',s:'ex',p:['ho']}]},
+    // Second possible duplicate: the same home with the address written out in full on a newly uploaded flood policy.
+    {id:'home2',name:'Your home',d:'142 Maple Ridge Drive, Nashville, TN 37211',icon:'i-home',group:'home',recent:true,meta:[['Use','Primary residence']],wp:[],
+      cov:[{n:'Flood',v:'$250,000',t:'Coverage limit',s:'in',p:['flood']}]},
     {id:'cabin',name:'Vacation cabin',d:'27 Lakeview Ln, Gatlinburg, TN',icon:'i-home',group:'home',meta:[['Use','Secondary home'],['Occupancy','Seasonal']],
       wp:[{sev:'Moderate',kind:'Excluded',text:'Flood is excluded by the water exclusion in your dwelling policy.',q:'gap',p:['dp3']}],
       cov:[{n:'Dwelling',v:'$310,000',t:'Coverage limit',s:'in',p:['dp3']},{n:'Personal property',v:'$31,000',t:'Coverage limit',s:'in',p:['dp3']},
@@ -363,20 +2236,125 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   // Cross-asset index: every asset that carries a coverage of the same name, so a tile's sheet
   // can list the other assets it also covers.
   var COVNAME={};
-  ASSETS.forEach(function(a){ a.cov.forEach(function(c,ci){ (COVNAME[c.n]=COVNAME[c.n]||[]).push({a:a,c:c,ci:ci}); }); });
-  // Status line for a coverage on one asset: coloured status word, then value and basis.
-  // bare=true drops the status word (used for the tapped asset, whose status is the sheet heading).
-  function covMark(c,bare){ var cs=covStatus(c);
-    function mk(k,l){ return bare?'':'<span class="mk '+k+'">'+l+'</span> · '; }
-    if(cs==='g') return mk('g','Covered')+c.v+(c.t?' · '+c.t:'');
-    if(cs==='y') return mk('y','Overlap')+c.v+(c.t?' · '+c.t:'');
-    if(cs==='o') return mk('o','Gap')+'Not included';
-    return mk('r','Not covered')+'Excluded';
+  function buildIdx(){ COVNAME={}; ASSETS.forEach(function(a){ a.cov.forEach(function(c,ci){ (COVNAME[c.n]=COVNAME[c.n]||[]).push({a:a,c:c,ci:ci}); }); }); }
+  buildIdx();
+
+  // ---- possible-duplicate assets ----
+  // The same asset can arrive under different name formats (e.g. "Jordan Rivera" vs "Rivera, Jordan Michael").
+  // Ovie keeps the 2-3 candidates separate by default when it builds coverages, asks the user once, then either
+  // combines them into the first (already-uploaded) asset or keeps them separate.
+  //   state: 'pending' (kept separate, asking) · 'merged' · 'separate'
+  var MATCHES=[{ids:['you','you2'],state:'pending'},{ids:['home','home2'],state:'pending'}];
+  function pend(){ return MATCHES.filter(function(m){return m.state==='pending'}); }
+  function flagged(id){ return pend().some(function(m){return m.ids.indexOf(id)>=0}); }
+  function polNames(a){ return stats(a).pols.map(function(p){return POL[p].n}).join(', '); }
+  function combineAssets(m){
+    var prim=byId(m.ids[0]);
+    m.ids.slice(1).forEach(function(id){
+      var o=byId(id); if(!o) return;
+      o.cov.forEach(function(c){
+        var dup=prim.cov.filter(function(x){return x.n===c.n})[0];
+        if(!dup) prim.cov.push(c);
+        else if(dup.s!=='in'&&c.s==='in') prim.cov[prim.cov.indexOf(dup)]=c;
+        else if(dup.s==='in'&&c.s==='in') c.p.forEach(function(p){ if(dup.p.indexOf(p)<0) dup.p.push(p); });
+      });
+      (o.meta||[]).forEach(function(mm){ if(!prim.meta.some(function(x){return x[0]===mm[0]})) prim.meta.push(mm); });
+      o.wp.forEach(function(w){ prim.wp.push(w); });
+      ASSETS.splice(ASSETS.indexOf(o),1);
+    });
+    // A "Not included" or "Excluded" watchpoint is resolved once the combined asset carries that coverage.
+    prim.wp=prim.wp.filter(function(w){ return !((w.kind==='Not included'||w.kind==='Excluded')&&prim.cov.some(function(c){return c.s==='in'&&w.text.toLowerCase().indexOf(c.n.toLowerCase())>=0})); });
+    buildIdx(); m.state='merged';
+  }
+  // Source policy of each candidate (illustrative).
+  var MINFO={you:'Employer benefits plan',you2:'Short-term disability policy',home:'HO-3 homeowners policy',home2:'Flood insurance policy'};
+  // ---- Mosey chat: one question box per unresolved pair (options + "Other"), answered in a conversation ----
+  var CHAT=[], DRAFT={};
+  function escH(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function say(from,html,chips){ CHAT.push({f:from,h:html,chips:!!chips}); }
+  function qOk(d){ return !!(d&&d.v&&(d.v!=='other'||(d.t||'').trim())); }
+  /* Previous / Next move between the open questions; each answer draft is kept while moving. */
+  var QCUR=null;
+  /* Undo / reset: snapshots taken before each answer let Mosey roll back a merge or a "keep separate" choice. */
+  var SNAPS=[];
+  function qSnap(){ return {assets:JSON.parse(JSON.stringify(ASSETS)), states:MATCHES.map(function(m){return m.state}), chat:CHAT.length}; }
+  function qRestore(s){
+    ASSETS.length=0; JSON.parse(JSON.stringify(s.assets)).forEach(function(a){ ASSETS.push(a); });
+    MATCHES.forEach(function(m,i){ m.state=s.states[i]; });
+    buildIdx();
+  }
+  function qUndo(){
+    var s=SNAPS.pop(); if(!s) return;
+    qRestore(s); CHAT.length=s.chat; QCUR=null;
+    say('m','Undone. That question is open again.');
+    renderList(); renderChat(true);
+  }
+  function qReset(){
+    if(!SNAPS.length) return;
+    qRestore(SNAPS[0]); SNAPS=[]; CHAT=[]; DRAFT={}; QCUR=null;
+    var ps=pend(); say('m','Hi, while reading your uploads I found '+(ps.length===1?'an asset that appears':ps.length+' assets that appear')+' under different name formats. Your answer'+(ps.length===1?'':'s')+' help'+(ps.length===1?'s':'')+' me combine the right coverages.');
+    renderList(); renderChat(true);
+  }
+  function qMove(step){
+    var ps=pend(), pos=ps.indexOf(MATCHES[QCUR]), to=ps[pos+step]; if(!to) return;
+    QCUR=MATCHES.indexOf(to); renderChat(false);
+    var nb=$('qbox')&&($('qbox').querySelector('[data-qnav="'+step+'"]:not(:disabled)')||$('qbox').querySelector('.qarrow:not(:disabled)')); if(nb) nb.focus({preventScroll:true});
+  }
+  function qBox(m){
+    var i=MATCHES.indexOf(m), d=DRAFT[i]||{}, A=m.ids.map(byId), ps=pend(), pos=ps.indexOf(m);
+    var opts=[['yes','Yes, they’re the same','Merge their coverage under '+A[0].d],['no','No, they’re different','Keep them as separate assets'],['other','Other','Tell Mosey in your own words']];
+    var step=function(dir,disabled,icon,label){ return '<button type="button" class="qarrow" data-qnav="'+dir+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'>'+ic(icon)+'</button>'; };
+    var h='<form class="qbox" id="qbox" data-pair="'+i+'" novalidate><div class="qtop">'
+      +(ps.length>1?step(-1,pos<=0,'i-left','Previous question'):'')+'<p class="qn">'+(i+1)+' of '+MATCHES.length+'</p>'+(ps.length>1?step(1,pos>=ps.length-1,'i-right','Next question'):'')+'</div>'
+      +'<p class="qt" id="qt">Are '+A.map(function(a){return '<b>'+a.d+'</b>'}).join(' and ')+' the same asset?</p><p class="qs">Select one</p><div class="qcand">';
+    A.forEach(function(a){ h+='<div><b>'+a.d+'</b><span>'+(MINFO[a.id]||polNames(a))+'</span></div>'; });
+    h+='</div><div role="radiogroup" aria-labelledby="qt">';
+    opts.forEach(function(o){ h+='<label class="qopt"><input type="radio" name="q'+i+'" value="'+o[0]+'"'+(d.v===o[0]?' checked':'')+'><span class="qo">'+o[1]+'<span>'+o[2]+'</span></span></label>'; });
+    h+='</div><div class="qfoot"><div class="qother" id="qother"'+(d.v==='other'?'':' hidden')+'><label class="vh" for="qtxt">Your answer</label><input id="qtxt" type="text" autocomplete="off" placeholder="Type your answer" value="'+escH(d.t||'').replace(/"/g,'&quot;')+'"></div>'
+      +'<button type="submit" class="qsend" id="qsend"'+(qOk(d)?'':' disabled')+'>Send</button></div></form>';
+    return h;
+  }
+  function renderChat(focusFirst){
+    var ps=pend();
+    var h='<div class="grab"></div><div class="sh chat-head"><div class="chat-heading"><span class="chat-qicon" aria-hidden="true">'+ic('i-help')+'</span><h2>Ask Mosey</h2></div><button type="button" class="icon-button x" data-close aria-label="Close">'+ic('i-x')+'</button></div><div class="cbody" id="cbody">';
+    CHAT.forEach(function(c,ci){ h+='<div class="msg '+c.f+'">'+c.h+'</div>'; });
+    if(!ps.length&&SNAPS.length) h+='<div class="qend"><button type="button" class="qend-btn text" data-qreset>Undo changes</button><button type="button" class="qend-btn secondary" data-qconfirm>Confirm changes</button></div>';
+    if(ps.length){ if(QCUR===null||MATCHES[QCUR].state!=='pending') QCUR=MATCHES.indexOf(ps[0]); h+=qBox(MATCHES[QCUR]); }
+    h+='</div><span class="vh" id="cannounce" role="status"></span>';
+    $('chat').innerHTML=h;
+    var body=$('cbody'), qb=$('qbox');
+    if(qb&&qb.offsetHeight+24>body.clientHeight) body.scrollTop=qb.offsetTop-12; else body.scrollTop=body.scrollHeight;
+    if(focusFirst){ var f=qb?(qb.querySelector('input:checked')||$('chat').querySelector('.x')):$('chat').querySelector('.x'); if(f) f.focus({preventScroll:true}); }
+  }
+  function openChat(){
+    var ps=pend(); if(!ps.length) return;
+    if(!CHAT.length) say('m','Hi, while reading your uploads I found '+(ps.length===1?'an asset that appears':ps.length+' assets that appear')+' under different name formats. Your answer'+(ps.length===1?'':'s')+' help'+(ps.length===1?'s':'')+' me combine the right coverages.');
+    var again=$('chat').classList.contains('on');
+    $('chat').classList.add('on'); $('scrim').classList.add('on');
+    renderChat(true);
+    if(!again) lastFocus=document.activeElement;
+  }
+  function syncQ(){
+    var qb=$('qbox'); if(!qb) return; var i=+qb.getAttribute('data-pair'), d=DRAFT[i]=DRAFT[i]||{};
+    var r=qb.querySelector('input[type=radio]:checked'); d.v=r?r.value:null; d.t=$('qtxt').value;
+    $('qother').hidden=d.v!=='other'; $('qsend').disabled=!qOk(d);
+  }
+  function answerQ(){
+    var qb=$('qbox'); if(!qb) return; var i=+qb.getAttribute('data-pair'), d=DRAFT[i], m=MATCHES[i]; if(!qOk(d)) return;
+    SNAPS.push(qSnap());
+    var A=m.ids.map(byId), n1='<b>'+A[0].d+'</b>', n2=A.slice(1).map(function(a){return '<b>'+a.d+'</b>'}).join(' and '), reply;
+    if(d.v==='yes'){ say('u','Yes, they’re the same'); combineAssets(m); reply='Done. I merged '+n2+' into '+n1+', so their coverages now appear together.'; }
+    else if(d.v==='no'){ say('u','No, they’re different'); m.state='separate'; reply='Got it. I’ll keep '+n1+' separate from '+n2+'.'; }
+    else { say('u',escH(d.t.trim())); m.state='separate'; reply='Thanks, I’ve noted that. I’ll keep '+n1+' and '+n2+' separate for now.'; }
+    var left=pend().length;
+    say('m',reply+(left?' '+(left===1?'One more question:':left+' more questions:'):' That’s everything. Your coverage map is up to date.'));
+    renderList(); renderChat(true);
+    $('cannounce').textContent=CHAT[CHAT.length-1].h.replace(/<[^>]+>/g,'');
   }
 
   function renderList(){
     var tot=0, pols=[], all=[]; ASSETS.forEach(function(a){var s=stats(a);tot+=s.cov;s.pols.forEach(function(p){if(pols.indexOf(p)<0)pols.push(p)});a.wp.forEach(function(w,i){all.push({a:a,w:w,i:i})})});
-    var h='<div class="topbar plain"><h1>Insights</h1></div><div class="body"><div class="files-tabs" role="tablist" aria-label="Insights view">'
+    var h='<div class="topbar plain"><h1>Coverage</h1>'+(pend().length?'<button type="button" class="icon-button q-help" id="matchbtn" data-match-open aria-haspopup="dialog" aria-label="Open Mosey chat: '+plural(pend().length,'question')+' about matching assets">'+ic('i-help')+'</button>':'')+'</div><div class="body"><div class="files-tabs" role="tablist" aria-label="Coverage view">'
       +[['assets','Assets'],['watch','Watchpoints']].map(function(t){return '<button type="button" role="tab" class="files-tab" id="tab-'+t[0]+'" aria-selected="'+(tab===t[0])+'" aria-controls="tabpanel" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'
       +'<div role="tabpanel" id="tabpanel" aria-labelledby="tab-'+tab+'">';
     if(tab==='assets'){
@@ -386,7 +2364,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
         if(!items.length) return;
         h+='<h2 class="cap">'+g[1]+'</h2>';
         items.forEach(function(a){
-          h+='<div class="asset"><button type="button" class="main" data-open="'+a.id+'"><span class="tile">'+ic(a.icon)+'</span><span class="meta"><b>'+a.d+'</b><span class="s">'+sub(a)+'</span></span><span class="go">'+ic('i-right')+'</span></button></div>';
+          h+='<div class="asset"><button type="button" class="main" data-open="'+a.id+'"><span class="tile'+(flagged(a.id)?' flag':'')+'">'+ic(a.icon)+(flagged(a.id)?'<span class="flagb">'+ic('i-alert')+'<span class="vh">Needs confirmation</span></span>':'')+'</span><span class="meta"><b>'+a.d+'</b><span class="s">'+sub(a)+'</span></span><span class="go">'+ic('i-right')+'</span></button></div>';
         });
       });
     } else {
@@ -423,12 +2401,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   }
   function renderAsset(a){
     var s=stats(a);
-    var h='<div class="topbar tall"><button type="button" class="icon-button back" data-back aria-label="Back to Insights">'+ic('i-arrowleft')+'</button><h1>'+a.d+'</h1></div><div class="body">'+metaBox(a)+'<p class="sum">'+sub(a)+'</p>';
+    var h='<div class="topbar tall"><button type="button" class="icon-button back" data-back aria-label="Back to Coverage">'+ic('i-arrowleft')+'</button><h1>'+a.d+'</h1></div><div class="body">'+metaBox(a)+'<p class="sum">'+sub(a)+'</p>';
     h+='<h2 class="sec"><span>Watchpoints</span><span class="cnt">'+a.wp.length+'</span></h2>'+(a.wp.length?'<div>':'<div class="card">');
     if(!a.wp.length) h+='<div class="empty">Nothing to flag for this asset.</div>';
     sortWp(a).forEach(function(w){
       var r=a.id+':'+a.wp.indexOf(w);
-      h+='<div class="wcard wkc static"><div class="wk-top">'+pill(w.sev)+'<button type="button" class="ask-m" data-ask="'+r+'">Ask Ovie</button></div>'
+      h+='<div class="wcard wkc static"><div class="wk-top">'+pill(w.sev)+'<button type="button" class="ask-m" data-ask="'+r+'">Ask Mosey</button></div>'
         +'<span class="wk-text">'+w.text+'</span>'
         +'<div class="wk-foot">'+w.p.map(function(id){return '<span class="wk-pol">'+ic('i-file')+'<span>'+POL[id].n+'</span></span>'}).join('')+'</div></div>';
     });
@@ -499,7 +2477,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       c.p.forEach(function(id){ h+='<button type="button" class="srow" data-toast="Opens '+esc(POL[id].n)+' in policy insights"><span class="m"><b>'+POL[id].n+'</b></span>'+ic('i-right')+'</button>'; });
       h+='</div>';
     }
-    h+='<button type="button" class="cta" data-ask="'+a.id+':cov:'+ci+'">'+ic('i-spark')+'Ask Ovie about this coverage</button>';
+    h+='<button type="button" class="cta" data-ask="'+a.id+':cov:'+ci+'">'+ic('i-spark')+'Ask Mosey about this coverage</button>';
     $('sheet').classList.remove('ask'); $('sheet').setAttribute('aria-label',c.n);
     $('sheet').innerHTML=h; $('sheet').classList.add('on'); $('scrim').classList.add('on'); lastFocus=document.activeElement; $('sheet').querySelector('.x').focus({preventScroll:true});
   }
@@ -510,12 +2488,22 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       if(p[1]==='cov'){ var c=a.cov[+p[2]], cs=covStatus(c); qs=QS.cov; ctxHtml='<div class="ctx"><span class="k">'+a.name+' · '+c.n+'</span>'+(cs==='r'?'Excluded':cs==='o'?'Not included':c.v+(c.t?' · '+c.t:''))+'</div>'; }
       else if(p[1]!=='*'){ w=a.wp[+p[1]]; qs=QS[w.q]||QS.any; ctxHtml='<div class="ctx"><span class="k">'+a.name+' · '+w.sev+'</span>'+w.text+'</div>'; }
     }
-    var h='<div class="grab"></div><div class="sh"><h2>'+ic('i-spark')+'Ask Ovie</h2><button type="button" class="icon-button x" data-close aria-label="Close">'+ic('i-x')+'</button></div>';
+    var h='<div class="grab"></div><div class="sh"><h2>'+ic('i-spark')+'Ask Mosey</h2><button type="button" class="icon-button x" data-close aria-label="Close">'+ic('i-x')+'</button></div>';
     h+=ctxHtml+'<p class="sg">Suggested questions</p>';
-    qs.forEach(function(q){ h+='<button type="button" class="q" data-toast="Opens Ask Ovie chat with this question"><span>'+q+'</span>'+ic('i-right')+'</button>'; });
+    qs.forEach(function(q){ h+='<button type="button" class="q" data-toast="Opens Ask Mosey chat with this question"><span>'+q+'</span>'+ic('i-right')+'</button>'; });
     h+='<p class="fine">Ovie answers from your documents. Review this with an insurance professional.</p>';
-    $('sheet').classList.add('ask'); $('sheet').setAttribute('aria-label','Ask Ovie');
+    $('sheet').classList.add('ask'); $('sheet').setAttribute('aria-label','Ask Mosey');
     $('sheet').innerHTML=h; $('sheet').classList.add('on'); $('scrim').classList.add('on'); lastFocus=document.activeElement; $('sheet').querySelector('.x').focus({preventScroll:true});
+  }
+  /* "Ask Mosey" entry points open the shared Ask Mosey sheet (same component as index.html); contextual asks seed it with the coverage or watchpoint. */
+  function openAskContext(ref){
+    var a=null,title='',text='';
+    if(ref&&ref!=='*'){ var p=ref.split(':'); a=byId(p[0]);
+      if(p[1]==='cov'){ var c=a.cov[+p[2]], cs=covStatus(c); title=a.name+' · '+c.n; text=cs==='r'?'Excluded':cs==='o'?'Not included':c.v+(c.t?' · '+c.t:''); }
+      else if(p[1]!=='*'){ var w=a.wp[+p[1]]; title=a.name+' · '+w.sev; text=w.text; }
+    }
+    if(title&&window.openAskOvieInsight) window.openAskOvieInsight({title:title,explanation:text,topic:title});
+    else if(window.openAskOvie) window.openAskOvie();
   }
   function openDetail(ref){
     var p=ref.split(':'), a=byId(p[0]), w=a.wp[+p[1]];
@@ -527,22 +2515,29 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       h+='<button type="button" class="srow" data-toast="Opens '+esc(POL[id].n)+' in policy insights"><span class="m"><b>'+POL[id].n+'</b>'+(names.length?'<span class="d">'+names.slice(0,2).join(', ')+(names.length>2?' +'+(names.length-2):'')+'</span>':'')+'</span>'+ic('i-right')+'</button>';
     });
     h+='</div><p class="lbl">Asset</p><div class="gbox rows"><button type="button" class="srow" data-open="'+a.id+'"><span class="m"><b>'+a.name+'</b><span class="d">'+a.d+'</span></span>'+ic('i-right')+'</button></div>'
-      +'<button type="button" class="cta" data-ask="'+a.id+':'+p[1]+'">'+ic('i-spark')+'Ask Ovie about this watchpoint</button>';
+      +'<button type="button" class="cta" data-ask="'+a.id+':'+p[1]+'">'+ic('i-spark')+'Ask Mosey about this watchpoint</button>';
     $('sheet').classList.remove('ask'); $('sheet').setAttribute('aria-label','Watchpoint details');
     $('sheet').innerHTML=h; $('sheet').classList.add('on'); $('scrim').classList.add('on'); lastFocus=document.activeElement; $('sheet').querySelector('.x').focus({preventScroll:true});
   }
-  function closeSheet(){ $('sheet').classList.remove('on'); $('scrim').classList.remove('on'); if(lastFocus&&document.contains(lastFocus)) lastFocus.focus({preventScroll:true}); }
+  function closeSheet(){ var wasC=$('chat').classList.contains('on'); $('chat').classList.remove('on'); $('sheet').classList.remove('on'); $('scrim').classList.remove('on');
+    if(wasC){ var mb=$('matchbtn'); if(mb){ mb.focus({preventScroll:true}); return; } }
+    if(lastFocus&&document.contains(lastFocus)) lastFocus.focus({preventScroll:true}); }
   var tt;
   function toast(m){ var t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(function(){t.hidden=true},1800); }
 
   document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-tab]');
+    var t=e.target.closest('[data-match-open]'); if(t){ openChat(); return; }
+    t=e.target.closest('[data-qnav]'); if(t){ if(!t.disabled) qMove(+t.getAttribute('data-qnav')); return; }
+    t=e.target.closest('[data-qundo]'); if(t){ qUndo(); return; }
+    t=e.target.closest('[data-qreset]'); if(t){ qReset(); return; }
+    t=e.target.closest('[data-qconfirm]'); if(t){ SNAPS=[]; closeSheet(); toast('Changes confirmed'); return; }
+    t=e.target.closest('[data-tab]');
     if(t){ tab=t.getAttribute('data-tab'); renderList(); var f=document.getElementById('tab-'+tab); if(f) f.focus(); return; }
     t=e.target.closest('[data-cf]'); if(t){ setCovFilter(t.getAttribute('data-cf')); return; }
-    t=e.target.closest('[data-ask]'); if(t){ openSheet(t.getAttribute('data-ask')); return; }
+    t=e.target.closest('[data-ask]'); if(t){ if(t.classList.contains('ask-fab')) return; openAskContext(t.getAttribute('data-ask')); return; }
     t=e.target.closest('[data-cov]'); if(t){ openCov(t.getAttribute('data-cov')); return; }
     t=e.target.closest('[data-detail]'); if(t){ openDetail(t.getAttribute('data-detail')); return; }
-    t=e.target.closest('[data-open]'); if(t){ if($('sheet').classList.contains('on')) closeSheet(); show(t.getAttribute('data-open')); return; }
+    t=e.target.closest('[data-open]'); if(t){ if($('sheet').classList.contains('on')||$('chat').classList.contains('on')) closeSheet(); show(t.getAttribute('data-open')); return; }
     t=e.target.closest('[data-back]'); if(t){ show(null); return; }
     t=e.target.closest('[data-href]'); if(t){ location.href=t.getAttribute('data-href'); return; }
     t=e.target.closest('[data-gotolist]'); if(t){ if(!$('list').hidden) $('list').scrollTo({top:0}); else show(null); return; }
@@ -550,7 +2545,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     t=e.target.closest('[data-toast]'); if(t){ toast(t.getAttribute('data-toast')); }
   });
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&$('sheet').classList.contains('on')){ closeSheet(); return; }
+    if(e.key==='Escape'&&($('sheet').classList.contains('on')||$('chat').classList.contains('on'))){ closeSheet(); return; }
     // Radio-group keys on the filter chips: arrows move and select, Home/End jump.
     var chip=e.target.closest&&e.target.closest('.fchip');
     if(chip&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].indexOf(e.key)>=0){
@@ -559,7 +2554,14 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       e.preventDefault(); setCovFilter(all[i].getAttribute('data-cf'));
     }
   });
+  document.addEventListener('change',function(e){ if(e.target.closest&&e.target.closest('#qbox')){ syncQ(); if(e.target.value==='other') $('qtxt').focus({preventScroll:true}); } });
+  document.addEventListener('input',function(e){ if(e.target.id==='qtxt') syncQ(); });
+  document.addEventListener('submit',function(e){ if(e.target.id==='qbox'){ e.preventDefault(); answerQ(); } });
   renderList();
+  if(pend().length) openChat();
+  // Prototype restart: state lives only in memory, so a refresh resets it. A page restored from the
+  // back/forward cache (e.g. returning from Home) would keep the old state, so reload it too.
+  window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
 })();
 </script>
 <script src="assets/ovie-more-sheet.js?v=20261105a"></script>
