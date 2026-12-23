@@ -1,0 +1,71 @@
+/* Dark overrides for styles the shared assets inject. Used only by the *_dark.html pages. */
+:root{--icon-brand:#d4afc9;--icon-default:#a9a3a7;--icon-warning:#e8b04a;--primary-disabled-background:#3a2b37;--primary-soft:#352833;--canvas:#1a181b;--line:#332f35;--border:#464048;--text-primary:#f3f0f2;--text-tertiary:#a9a3a7;--danger:#f08a82}
+html .tips-pop{background:#242126;color:#f3f0f2;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html .tips-badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 8px rgba(0,0,0,.45)}
+html .tips-body{color:#a9a3a7}
+html .tips-count{color:#a9a3a7}
+html .tips-skip,html .tips-back{color:#a9a3a7}
+html .tips-skip:focus-visible,html .tips-back:focus-visible,html .tips-next:focus-visible{box-shadow:0 0 0 3px rgba(212,175,201,.40)}
+@media (hover:hover) and (pointer:fine){html .tips-skip:hover,html .tips-back:hover{background:#2e2a30;color:var(--primary-text)}}
+html .tips-arrow{background:#242126}
+html .folder-row > .policy-actions-btn{color:var(--icon-default,#a9a3a7)}
+html .folder-row > .policy-actions-btn:focus-visible{box-shadow:0 0 0 3px rgba(212,175,201,.40)}
+@media (hover:hover) and (pointer:fine){html .folder-row > .policy-actions-btn:hover{background:#352833}}
+html .pa-sheet{background:#242126;color:#f3f0f2;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html .pa-sheet::backdrop,html .pa-confirm::backdrop{background:rgba(0,0,0,.68)}
+html .pa-handle{background:#464048}
+html .pa-close{color:#a9a3a7}
+html .pa-row{border-top:1px solid #332f35;color:#f3f0f2}
+html .pa-row:active{background:#2e2a30}
+html .pa-icon{background:#352833;color:var(--primary-text)}
+html .pa-row.danger{color:#f08a82}
+html .pa-row.danger .pa-icon{background:#381a1a;color:#f08a82}
+html .pa-sheet button:focus-visible,html .pa-confirm button:focus-visible{box-shadow:0 0 0 3px rgba(212,175,201,.40)}
+@media (hover:hover) and (pointer:fine){html .pa-row:hover{background:#2e2a30}}
+@media (hover:hover) and (pointer:fine){html .pa-close:hover{background:#2e2a30}}
+html .pa-confirm{background:#242126;color:#f3f0f2;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html .pa-confirm p{color:#a9a3a7}
+html .pa-btn{border:1px solid #464048;background:#242126;color:#f3f0f2}
+html .pa-toast{background:#39343b}
+html .ovie-more-sheet{background:#242126;color:#f3f0f2;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html .ovie-more-sheet::backdrop{background:rgba(0,0,0,.68)}
+html .ovie-more-handle{background:#464048}
+html .ovie-more-close{color:#a9a3a7}
+html .ovie-more-row{border-top:1px solid #332f35;color:#f3f0f2}
+html .ovie-more-row:active{background:#2e2a30}
+html .ovie-more-icon{background:#352833;color:var(--primary-text)}
+html .ovie-more-sheet button:focus-visible{box-shadow:0 0 0 3px rgba(212,175,201,.40)}
+@media (hover:hover) and (pointer:fine){html .ovie-more-row:hover{background:#2e2a30}}
+html .ask-fab:has(.ask-fab-mark){box-shadow:0 4px 8px rgba(0,0,0,.45)}
+html .ovie-upload-stage-ring .track{stroke:var(--primary-text)}
+html .ovie-upload-completion-toast{background:#39343b;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html .upload-options-sheet{background:var(--surface,#242126);color:var(--text-primary,#f3f0f2);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html .upload-options-sheet::backdrop{background:rgba(0,0,0,.68)}
+html .upload-options-handle{background:var(--border,#464048)}
+html .upload-options-heading p{color:var(--text-tertiary,#a9a3a7)}
+html .upload-option{border-bottom:1px solid var(--line,#332f35);color:var(--text-primary,#f3f0f2)}
+html .upload-option[data-current-upload]{background:var(--primary-soft,#352833)}
+html .upload-option>.upload-option-icon,html .upload-option-brand{background-color:var(--canvas,#2e2a30)}
+html .upload-option-brand{background:var(--canvas,#2e2a30)}
+html .upload-options-more summary{color:var(--text-tertiary,#a9a3a7)}
+html .upload-options-status,html .upload-options-error{color:var(--text-tertiary,#a9a3a7)}
+html .upload-options-error{color:var(--danger,#f08a82)}
+html .upload-options-submit:disabled{color:#b391a9;background:#3a2b37}
+html .upload-options-notice{border-top:1px solid var(--line,#332f35);color:var(--text-tertiary,#a9a3a7)}
+html .upload-options-sheet button:focus-visible,html .upload-options-sheet summary:focus-visible{box-shadow:0 0 0 3px rgba(212,175,201,.40)}
+@media(hover:hover) and (pointer:fine){html .upload-option:hover{background:var(--canvas,#2e2a30)}}
+html .upload-option-inbox .upload-option-copy small{color:var(--text-tertiary,#a9a3a7)}
+html .upload-option-copy-button:focus-visible{box-shadow:0 0 0 3px rgba(212,175,201,.40)}
+@media(hover:hover) and (pointer:fine){html .upload-option-copy-button:hover{background:var(--primary-soft,#352833)}}
+html /* Cloud sources: two side-by-side tiles under the option rows (replaces the old More disclosure). */
+.upload-option-inbox{border-bottom:1px solid var(--line,#332f35)}
+html .upload-option-tile{background:var(--canvas,#2e2a30);color:var(--text-primary,#f3f0f2)}
+html /* Inline SVG icons: replace the mask-based glyphs. */
+.upload-option-icon.has-svg{color:var(--icon-default,#a9a3a7)}
+html .upload-option>.upload-option-icon.has-svg{background-color:var(--canvas,#2e2a30)}
+html .upload-option[data-current-upload]>.upload-option-icon.has-svg{color:var(--icon-brand,var(--primary-text))}
+html .upload-options-close .upload-option-icon.has-svg,html .upload-option-copy-button .upload-option-icon.has-svg{color:var(--icon-default,#a9a3a7)}
+html /* Inbox option: grey container like the Drive/OneDrive tiles,html no leading icon. */
+.upload-option-inbox{background:var(--canvas,#2e2a30)}
+@media(hover:hover) and (pointer:fine){html .upload-option-inbox:hover{background:var(--canvas,#2e2a30)}}
+html .upload-option-inbox .upload-option-copy>span{color:var(--text-primary,#f3f0f2)}
