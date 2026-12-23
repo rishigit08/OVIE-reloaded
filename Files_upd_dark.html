@@ -71,7 +71,7 @@
   <script src="assets/ovie-upload-options.js?v=20261204i"></script>
   <script src="assets/ovie-upload-indicator.js?v=20260911e"></script>
   <script src="assets/ovie-files-processing.js?v=20261201g"></script>
-  <script src="assets/ovie-files-nav.js?v=20261204a"></script>
+  <script src="assets/ovie-files-nav.js?v=20261223a"></script>
 <!--ASKHOME-START-->
 <style id="ask-home-css">
 .ask-sheet, .policy-picker-sheet, .askhome-toast {
@@ -2131,13 +2131,5 @@ dialog.sh-dialog{width:min(100%,390px)}
 <script src="assets/ovie-ask-fab.js?v=20261204b"></script>
 <script src="assets/ovie-more-sheet.js?v=20261105a"></script>
 <script src="assets/ovie-files-tips.js?v=20261204a"></script>
-<script>
-/* Prototype tab bar: keep Home, Coverage and Files inside the dark pages. */
-document.addEventListener('click',function(e){
-  var b=e.target.closest('.mobile-nav button, .sidebar nav button'); if(!b) return;
-  var to={Home:'index_dark.html',Coverage:'Ovie_Insights_Assets_V3_dark.html',Insights:'Ovie_Insights_Assets_V3_dark.html'}[b.textContent.trim()];
-  if(to) location.href=to;
-});
-</script>
 </body>
 </html>
