@@ -43,6 +43,45 @@ colors:
 focus:
   ring: "0 0 0 3px rgba(107, 64, 98, 0.24)"
   border: "#6B4062"
+colors-dark:
+  primary: "#6B4062"
+  primary-dark: "#54324D"
+  primary-disabled-background: "#3A2B37"
+  primary-disabled-text: "#B391A9"
+  ai-gradient-start: "#BD4BA5"
+  ai-gradient-end: "#5C2E8B"
+  text-primary: "#F3F0F2"
+  text-secondary: "#D2CDD0"
+  text-tertiary: "#A9A3A7"
+  icon-default: "#A9A3A7"
+  icon-strong: "#F3F0F2"
+  icon-brand: "#D4AFC9"
+  icon-warning: "#E8B04A"
+  icon-success: "#5CC863"
+  icon-danger: "#F08A82"
+  icon-inverse: "#FFFFFF"
+  background-primary: "#242126"
+  background-canvas: "#1a181b"
+  background-subtle: "#2e2a30"
+  background-control: "#39343b"
+  prototype-backdrop: "#161417"
+  success: "#5CC863"
+  warning: "#E8B04A"
+  danger: "#F08A82"
+  info-background: "#352833"
+  success-background: "#10291A"
+  warning-background: "#2F250F"
+  warning-border: "#7A5C1E"
+  warning-text: "#F2CF8A"
+  warning-copy: "#D9BE86"
+  danger-background: "#381A1A"
+  critical-text: "#FFB38A"
+  border-default: "#464048"
+  border-subtle: "#332f35"
+  overlay: "rgba(0, 0, 0, 0.68)"
+focus-dark:
+  ring: "0 0 0 3px rgba(212, 175, 201, 0.40)"
+  border: "#D4AFC9"
 elevation:
   card: "0 0 30px rgba(17, 17, 17, 0.1)"
   small: "0 2px 8px rgba(17, 17, 17, 0.07)"
@@ -767,3 +806,118 @@ Scoped to the public Mosey landing page (`mosey_landing.html`). Product screens 
 - **Product mock-ups:** static, illustrative, built with the real tokens and components. Never show live carrier, claim or payment status.
 - **Claims guardrail:** copy must not imply that Mosey sells insurance, recommends policies, judges whether coverage is enough, guarantees coverage, or decides claims. Include a short disclaimer derived from section 12.5.
 - **Forms:** the early-access form follows section 8 (visible labels, adjacent validation, preserved input, shared focus ring) and may not claim submission until a backend exists.
+
+## 16. Dark theme
+
+Proposed [Mosey dark theme](#16-dark-theme) for every module and platform. It re-maps the section 3 semantic tokens; it adds no new components, layouts, typography, spacing, radii, or brand colors. The product is now named Mosey; sections 1–15 still say "Ovie" and should be renamed in a separate pass. Dark values live in the `colors-dark` and `focus-dark` front-matter blocks.
+
+### Principles
+
+- Same character as light: calm, legible, factual. Plum stays the single brand signal, used for primary actions, selected states and one focal area. Dark mode must not become a neon or "gaming" palette.
+- Neutrals carry a barely perceptible plum warmth (hue ~310°, very low chroma) so surfaces feel related to the brand without looking purple.
+- Depth comes from surface lightness, not shadow. Higher surfaces are lighter: canvas `#1a181b` → card `#242126` → inset/subtle `#2e2a30` → control `#39343b`.
+- Do not use pure `#000000`, near-black that reads as black, or pure `#FFFFFF` for large areas: the darkest surface is the off-black backdrop `#161417`. Text is `#F3F0F2`, never `#FFFFFF`; `#FFFFFF` is reserved for `icon-inverse` on plum or gradient fills.
+- The plum fill is identical in both themes: `primary` `#6B4062` and `primary-dark` `#54324D` on buttons, the upload action and switches. Because `#6B4062` is too dark to read as text or a thin stroke on dark surfaces, plum text, strokes and icons use the lighter `icon-brand` `#D4AFC9` (implemented as `--primary-text`).
+
+### Core roles
+
+| Role | Token | Light | Dark | Notes |
+|---|---|---:|---:|---|
+| Primary action | `primary` | `#6B4062` | `#6B4062` | Unchanged from light; white label 8.9:1 |
+| Primary hover/pressed | `primary-dark` | `#54324D` | `#54324D` | Unchanged from light |
+| Primary disabled surface | `primary-disabled-background` | `#E8DEE5` | `#3A2B37` | |
+| Primary disabled text | `primary-disabled-text` | `#795972` | `#B391A9` | 4.8:1 on the disabled surface |
+| AI gradient | `ai-gradient-start` / `end` | `#BD4BA5` / `#5C2E8B` | unchanged | Ask Mosey focal action only; keep the white mark |
+| Primary text | `text-primary` | `#111111` | `#F3F0F2` | 16:1 on card |
+| Secondary text | `text-secondary` | `#333A3D` | `#D2CDD0` | 12:1 on card |
+| Tertiary text | `text-tertiary` | `#5F6368` | `#A9A3A7` | 6.9:1 on card, 5.4:1 on subtle |
+| Default icon | `icon-default` | `#5F6368` | `#A9A3A7` | |
+| Strong icon | `icon-strong` | `#111111` | `#F3F0F2` | |
+| Brand icon / brand text | `icon-brand` | `#6B4062` | `#D4AFC9` | Selected text, chevrons, dropdown actives, source page references |
+| Warning icon | `icon-warning` | `#8A5A06` | `#E8B04A` | |
+| Success icon | `icon-success` | `#0D7D07` | `#5CC863` | |
+| Danger icon | `icon-danger` | `#A63A33` | `#F08A82` | |
+| Inverse icon | `icon-inverse` | `#FFFFFF` | `#FFFFFF` | On plum and gradient only |
+| Primary surface | `background-primary` | `#FFFFFF` | `#242126` | Cards, sheets, inputs |
+| App canvas | `background-canvas` | `#F6F6F6` | `#1a181b` | |
+| Subtle background | `background-subtle` | `#F6F6F6` | `#2e2a30` | Inset notes, top-bar search/share, suggestion cards |
+| Neutral control | `background-control` | `#E3E3E3` | `#39343b` | |
+| Prototype backdrop | `prototype-backdrop` | `#E3E3E3` | `#161417` | Preview only |
+| Success / warning / danger | `success` `warning` `danger` | see §3 | `#5CC863` `#E8B04A` `#F08A82` | Text and status dots |
+| Info background | `info-background` | `#F5EDF3` | `#352833` | Selected rows, chip hover, plum-tinted containers |
+| Success background | `success-background` | `#E7FFF4` | `#10291A` | |
+| Warning background | `warning-background` | `#FFF5DF` | `#2F250F` | |
+| Warning border | `warning-border` | `#E7C982` | `#7A5C1E` | |
+| Warning text / copy | `warning-text` / `warning-copy` | `#634106` / `#71551F` | `#F2CF8A` / `#D9BE86` | Alert headings / body |
+| Danger background | `danger-background` | `#FFEDED` | `#381A1A` | |
+| Critical text | `critical-text` | `#7A3000` | `#FFB38A` | |
+| Default border | `border-default` | `#D8DDDB` | `#464048` | |
+| Subtle border | `border-subtle` | `#ECEFED` | `#332f35` | Dividers inside cards |
+| Overlay | `overlay` | `rgba(17,24,23,0.58)` | `rgba(0,0,0,0.68)` | |
+| Focus ring / border | `focus-ring` / `focus-border` | `rgba(107,64,98,0.24)` / `#6B4062` | `rgba(212,175,201,0.40)` / `#D4AFC9` | Still a 3px ring |
+
+Contrast ratios are computed against `background-primary` (`#242126`) unless stated. Every dark text and icon token meets the same thresholds as light (4.5:1 body, 3:1 large or semibold and non-text UI).
+
+### Surfaces and elevation
+
+- Cards and separate list rows sit on `background-primary` over the `background-canvas`; the lightness step replaces the glow as the primary separator. Keep the single card elevation token with a dark-appropriate value: `0 0 30px rgba(0, 0, 0, 0.35)`. Do not add strokes to cards.
+- Overlay elevation for drawers, dialogs and bottom sheets: `0 6px 16px rgba(0, 0, 0, 0.5)`. Open dropdowns/selects: `0 2px 8px rgba(0, 0, 0, 0.45)`. Bottom navigation: `0 4px 8px rgba(0, 0, 0, 0.4)`.
+- Sheets and dialogs use `background-primary` plus a 1px `border-subtle` top edge on the 12px top corners so they separate from the dimmed canvas. Do not apply this stroke to cards.
+- Plum-elevation tokens remain plum-tinted but stronger: upload action `0 2px 4px rgba(0, 0, 0, 0.4)`; Ask Mosey button `inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 8px rgba(0, 0, 0, 0.45)`.
+- Form controls on `background-primary` that sit on a white-in-light surface keep the 1px `border-default` stroke. A search field directly on `background-canvas` uses `background-primary` fill, borderless.
+- Frosted composer: container at about 30% `background-canvas` opacity with the same blur; the input stays opaque `background-primary`.
+
+### Component mapping
+
+- **Primary button:** `primary` fill, `icon-inverse`/white semibold label. Hover and pressed use `primary-dark`. Disabled uses the dark disabled pair.
+- **Secondary and ghost buttons:** transparent with `border-default` when needed; label `text-primary`; hover `background-subtle`.
+- **Plum-tinted icon containers:** `info-background` fill with `icon-brand` stroke. Neutral icon containers use `background-subtle` with `icon-default`.
+- **Selected states** (radio rows, filter chips, selected dropdown option): `info-background` fill, `icon-brand` stroke and text, never a solid plum fill except for primary buttons and the upload action.
+- **Switch:** off track `border-default`, on track `primary`; thumb stays white.
+- **Status chips:** tinted semantic background with the dark semantic text and status dot; the "Expired" pill uses `danger` on `danger-background`.
+- **Alerts and warning cards:** `warning-background`, 1px `warning-border` where §12 requires it, heading `warning-text`, body `warning-copy`, icon `icon-warning`.
+- **Evidence-gap callouts and inset notes:** `background-subtle`, `text-secondary` label and sentence for evidence gaps, `text-tertiary` for explanatory notes.
+- **Source sheets:** page/form reference in `icon-brand` (semibold); policy excerpts in a `background-subtle` inset.
+- **Citation chips and follow-up chips:** unchanged geometry; citation face `background-subtle`, follow-up chips `background-primary` with `border-default`, hover and press `info-background`.
+- **Premium donut:** the light plum scale would disappear on dark surfaces, so use this ten-step scale from lightest to deepest, with a 2px `background-primary` gap between segments: `#F0E5ED`, `#E5D6E1`, `#D9C6D5`, `#CEB7C9`, `#C3A7BD`, `#B898B1`, `#AD89A4`, `#A27998`, `#966A8C`, `#8B5A80`. Categories remain distinguished by lightness; category icons still use `icon-brand`.
+- **Toasts:** `background-control` surface, `text-primary`, no stroke.
+- **Skeletons and loading:** `background-subtle` track, `background-control` shimmer-free highlight; no looping motion beyond what §11 already permits.
+
+### Imagery and brand marks
+
+- The Mosey mark and Lucide icons render through `currentColor` from an `icon-*` token; never hardcode a per-theme image.
+- Full-colour brand marks (Google Drive, OneDrive, the inbox envelope) keep their colours on `background-subtle` containers. If a mark has a dark-on-transparent portion, supply a theme-aware variant rather than a filter.
+- PDF and image previews of original documents stay as supplied; do not invert them. Place them on `background-subtle` with a 1px `border-subtle` outline so a white page does not glare against the surround.
+- Photographs and illustrations: reduce to about 90% brightness only when they are decorative; never alter policy documents.
+
+### Selection and persistence
+
+- Support Light, Dark and System. Default to System through `prefers-color-scheme`; an explicit user choice overrides it and persists locally.
+- Implement with one runtime switch (`data-theme="dark"` on the root plus a `prefers-color-scheme` media query for System) that re-assigns the shared CSS custom properties. Never fork component styles per theme or hardcode dark hex values in a screen.
+- Set the root `color-scheme` to `light dark` so native controls, scrollbars and the Android keyboard follow the theme. Update `<meta name="theme-color">` per theme (`#1a181b` dark, `#FFFFFF` light).
+- Place the control in Profile/Settings as a labeled radio group (Light, Dark, System) using the shared radio-row pattern.
+- Apply the stored theme before first paint with an inline script in `<head>` to prevent a light flash.
+
+### Motion
+
+- A theme change is rare, user-initiated and not spatial: apply it instantly with no transition on colors across the page. This passes the frequency gate as "no animation"; do not introduce a cross-fade, wipe or sweep. Under reduced motion nothing changes.
+- All existing component motion rules in §11 apply unchanged.
+
+### Accessibility checks
+
+- Re-verify contrast for every state in dark: hover, pressed, disabled, focus, selected, warning/danger/success alerts, placeholder text (`text-tertiary`) and disabled primary labels.
+- Status never relies on color alone; keep icons, labels and dots.
+- The focus ring is a stronger, lighter plum (`#D4AFC9` at 40%) so it reads as at least 3:1 against both `background-primary` and `background-canvas`.
+- Avoid pure-white text on large dark areas for long reading; the off-white `text-primary` reduces halation.
+
+### Marketing site in dark
+
+- The landing page follows the same token mapping. The single privacy band keeps `primary-dark` in light; in dark it uses `#54324D` with white text and `icon-inverse` icons so it still reads as the one distinct band against the `#1a181b` canvas. The hero's scroll-expand plum surface uses `#3A2B37` (`primary-disabled-background` in dark). The stage panel gradient runs from `info-background` to `primary-disabled-background` dark values.
+
+### Review checklist
+
+- Every screen reads correctly in light, dark, and System, with no hardcoded colors left over.
+- Cards are distinguishable from the canvas without relying on shadow.
+- Plum fill appears only on primary actions, the upload action, switches in the on state, and one focal area.
+- Warning, success and danger remain distinct without color alone.
+- Sheets, dropdowns and keyboard preview use the dark treatment; the Android keyboard preview should switch to its dark representation in dark mode.
